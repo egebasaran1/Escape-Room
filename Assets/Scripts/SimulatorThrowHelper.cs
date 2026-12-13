@@ -11,8 +11,8 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 [RequireComponent(typeof(Rigidbody), typeof(XRGrabInteractable))]
 public class SimulatorThrowHelper : MonoBehaviour
 {
-    [SerializeField] private float throwSpeed = 5.0f;
-    [SerializeField] private float upwardBoost = 2.5f;
+    [SerializeField] private float throwSpeed = 3.2f;
+    [SerializeField] private float upwardBoost = 4.2f;
     [SerializeField] private float backspinSpeed = 6.0f;
 
     private Rigidbody _rb;
@@ -35,11 +35,21 @@ public class SimulatorThrowHelper : MonoBehaviour
         StartCoroutine(ThrowNextFixedUpdate());
     }
 
-    private IEnumerator ThrowNextFixedUpdate()
+    /// <summary>
+    /// F tuşuna basıldığında uygulanacak fırlatma hız vektörünü döndürür.
+    /// </summary>
+    public Vector3 GetPredictedThrowVelocity()
     {
         Camera cam = Camera.main;
         Vector3 dir = cam != null ? cam.transform.forward : transform.forward;
+        return dir.normalized * throwSpeed + Vector3.up * upwardBoost;
+    }
+
+    private IEnumerator ThrowNextFixedUpdate()
+    {
+        Camera cam = Camera.main;
         Vector3 right = cam != null ? cam.transform.right : transform.right;
+        Vector3 throwVelocity = GetPredictedThrowVelocity();
 
         // Önce elden bırak; XRGrabInteractable kendi detach hızını (0) uyguladıktan sonra
         // bir sonraki fizik adımında gerçek fırlatma hızını uygula.
@@ -47,7 +57,7 @@ public class SimulatorThrowHelper : MonoBehaviour
 
         yield return new WaitForFixedUpdate();
 
-        _rb.linearVelocity = dir.normalized * throwSpeed + Vector3.up * upwardBoost;
+        _rb.linearVelocity = throwVelocity;
         _rb.angularVelocity = -right.normalized * backspinSpeed;
     }
 }
