@@ -83,6 +83,7 @@ public class BasketballRespawn : MonoBehaviour
 
     private bool IsHeld()
     {
-        return _grabInteractable != null && _grabInteractable.isSelected;
+        return (_grabInteractable != null && _grabInteractable.isSelected)
+            || PCTestController.HeldObject == gameObject;
     }
 }
