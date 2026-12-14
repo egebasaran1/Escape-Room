@@ -32,7 +32,18 @@ public class BasketballRespawn : MonoBehaviour
 
     private void Update()
     {
-        if (transform.position.y < fallResetY && !IsHeld())
+        if (IsHeld())
+        {
+            // Oyuncu topu eline aldığı an bekleyen eski respawn sayacını iptal et.
+            if (_respawnCoroutine != null)
+            {
+                StopCoroutine(_respawnCoroutine);
+                _respawnCoroutine = null;
+            }
+            return;
+        }
+
+        if (transform.position.y < fallResetY)
         {
             RespawnNow();
         }

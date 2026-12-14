@@ -15,15 +15,29 @@ public class HoopTrigger : MonoBehaviour
     [Header("Başarı Olayları")]
     [Tooltip("İsteğe bağlı: Basket olunca aktif edilecek Tebrikler UI objesi.")]
     [SerializeField] private GameObject winScreenUI;
+    [Tooltip("Basket olunca patlatılacak konfeti Particle System.")]
+    [SerializeField] private ParticleSystem confettiEffect;
+    [Tooltip("Top fileden geçince sallanma animasyonu oynatılacak file bileşeni.")]
+    [SerializeField] private NetSwishAnimation netAnimation;
+    [Tooltip("Top fileden geçerken çalınacak file (swish) sesi.")]
+    [SerializeField] private AudioClip netSwishClip;
+    [Tooltip("Basket sonrası çalınacak kutlama / başarı sesi.")]
+    [SerializeField] private AudioClip celebrationClip;
+    [SerializeField] private float celebrationDelay = 0.15f;
+    [SerializeField] private AudioSource audioSource;
     [SerializeField] private UnityEvent onScore;
 
     private bool _hasScored;
+    private float _lastSwishTime = -10f;
+
+    private void Awake()
+    {
+        if (audioSource == null)
+            audioSource = GetComponent<AudioSource>();
+    }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (_hasScored)
-            return;
-
         if (!other.CompareTag(basketballTag))
             return;
 
@@ -33,13 +47,48 @@ public class HoopTrigger : MonoBehaviour
                 return;
         }
 
+        // File sesi ve hafif sallanma animasyonu her başarılı geçişte çalışsın.
+        if (Time.time - _lastSwishTime >= 0.4f)
+        {
+            PlayClip(netSwishClip);
+            if (netAnimation != null)
+                netAnimation.PlaySwish();
+            _lastSwishTime = Time.time;
+        }
+
+        // Kutlama, konfeti ve görev tamamlama UI'ı sadece ilk baskette tetiklensin.
+        if (_hasScored)
+            return;
+
         _hasScored = true;
         Debug.Log("BASKET! Tebrikler, Kaçışı Tamamladınız!");
+
+        if (confettiEffect != null)
+            confettiEffect.Play();
+
+        if (celebrationClip != null)
+            Invoke(nameof(PlayCelebration), celebrationDelay);
 
         if (winScreenUI != null)
             winScreenUI.SetActive(true);
 
         onScore?.Invoke();
+    }
+
+    private void PlayCelebration()
+    {
+        PlayClip(celebrationClip);
+    }
+
+    private void PlayClip(AudioClip clip)
+    {
+        if (clip == null)
+            return;
+
+        if (audioSource != null)
+            audioSource.PlayOneShot(clip);
+        else
+            AudioSource.PlayClipAtPoint(clip, transform.position);
     }
 
     /// <summary>
