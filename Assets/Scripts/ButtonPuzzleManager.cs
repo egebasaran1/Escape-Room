@@ -52,6 +52,15 @@ public class ButtonPuzzleManager : MonoBehaviour
         if (audioSource == null)
             audioSource = GetComponent<AudioSource>();
 
+        if (audioSource == null)
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+            audioSource.playOnAwake = false;
+            audioSource.spatialBlend = 0.25f;
+            audioSource.minDistance = 12f;
+            audioSource.maxDistance = 40f;
+        }
+
         if (buttons == null || buttons.Length == 0)
             buttons = GetComponentsInChildren<PuzzleButton>(true);
     }

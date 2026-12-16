@@ -63,6 +63,15 @@ public class PuzzleButton : MonoBehaviour
         if (audioSource == null)
             audioSource = GetComponent<AudioSource>();
 
+        if (audioSource == null)
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+            audioSource.playOnAwake = false;
+            audioSource.spatialBlend = 0.5f;
+            audioSource.minDistance = 6f;
+            audioSource.maxDistance = 25f;
+        }
+
         EnsurePokeFilterReferences();
         CacheRenderers();
         SetPressedState(false);

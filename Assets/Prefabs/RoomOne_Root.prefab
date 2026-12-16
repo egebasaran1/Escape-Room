@@ -625,8 +625,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   audioSource: {fileID: 0}
-  solvedClip: {fileID: 0}
-  wrongClip: {fileID: 0}
+  solvedClip: {fileID: 8300000, guid: a312fdbd22be5bd4e8dae5e8a3460270, type: 3}
+  wrongClip: {fileID: 8300000, guid: e2b43b9ef7606824eb38f5a7f85ea459, type: 3}
 --- !u!1 &5054262796096830398
 GameObject:
   m_ObjectHideFlags: 0
@@ -1625,7 +1625,7 @@ MonoBehaviour:
   enableWhenOpened: []
   disableUntilOpened: 1
   audioSource: {fileID: 0}
-  openClip: {fileID: 0}
+  openClip: {fileID: 8300000, guid: eb6b141ce40727942bbaf7e80f8d5fc0, type: 3}
   onOpenStarted:
     m_PersistentCalls:
       m_Calls: []
@@ -2304,6 +2304,10 @@ PrefabInstance:
       propertyPath: buttonId
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5546321495135456957, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
+      propertyPath: pressClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 2d243a49be6aa764da72e5859650b0ad, type: 3}
     - target: {fileID: 6096357088155531297, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
       propertyPath: m_LocalPosition.x
       value: -9.548
@@ -2460,6 +2464,10 @@ PrefabInstance:
       propertyPath: buttonId
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 5546321495135456957, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
+      propertyPath: pressClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 2d243a49be6aa764da72e5859650b0ad, type: 3}
     - target: {fileID: 6096357088155531297, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
       propertyPath: m_LocalPosition.x
       value: -9.548
@@ -2542,6 +2550,10 @@ PrefabInstance:
       propertyPath: buttonId
       value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 5546321495135456957, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
+      propertyPath: pressClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 2d243a49be6aa764da72e5859650b0ad, type: 3}
     - target: {fileID: 6096357088155531297, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
       propertyPath: m_LocalPosition.x
       value: -9.548
@@ -2620,6 +2632,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: bcebf53b374fe854c8a0a80ca574418e, type: 2}
+    - target: {fileID: 5546321495135456957, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
+      propertyPath: pressClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 2d243a49be6aa764da72e5859650b0ad, type: 3}
     - target: {fileID: 6096357088155531297, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
       propertyPath: m_LocalPosition.x
       value: -9.548
@@ -2702,6 +2718,10 @@ PrefabInstance:
       propertyPath: buttonId
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 5546321495135456957, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
+      propertyPath: pressClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 2d243a49be6aa764da72e5859650b0ad, type: 3}
     - target: {fileID: 6096357088155531297, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
       propertyPath: m_LocalPosition.x
       value: -9.548

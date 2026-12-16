@@ -43,6 +43,15 @@ public class SlidingDoorController : MonoBehaviour
         if (audioSource == null)
             audioSource = GetComponent<AudioSource>();
 
+        if (audioSource == null)
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+            audioSource.playOnAwake = false;
+            audioSource.spatialBlend = 0.35f;
+            audioSource.minDistance = 12f;
+            audioSource.maxDistance = 40f;
+        }
+
         if (disableUntilOpened)
             SetLinkedComponentsEnabled(false);
     }
