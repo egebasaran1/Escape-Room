@@ -49,9 +49,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PendantLampController
   cordLength: 1.8
   cordThickness: 0.014
+  useCustomColor: 0
+  bulbColor: {r: 1, g: 0.91, b: 0.78, a: 1}
+  emissionIntensity: 1.6
+  lightTintStrength: 0.8
   cordTransform: {fileID: 3000002}
   lampHeadTransform: {fileID: 4000002}
   woodShadeFilter: {fileID: 6000003}
+  glassGlobeRenderer: {fileID: 7000004}
+  lampLight: {fileID: 8000003}
 --- !u!1 &2000001
 GameObject:
   m_ObjectHideFlags: 0

@@ -14,6 +14,16 @@ public class ButtonPuzzleManager : MonoBehaviour
     [Tooltip("Bulmacaya dahil tüm butonlar. Boş bırakırsan bu objenin altındaki (child) tüm PuzzleButton'ları otomatik bulur.")]
     [SerializeField] private PuzzleButton[] buttons;
 
+    [Header("Lambalar (Opsiyonel Geri Bildirim)")]
+    [Tooltip("Doğru/yanlışta butonlarla birlikte renk değiştirecek sarkıt lambalar. Boş bırakırsan aynı oda içindeki tüm PendantLamp'ları otomatik bulur.")]
+    [SerializeField] private PendantLampController[] lamps;
+
+    [Tooltip("Lamps listesi boşsa aynı oda kökündeki (parent) lambaları otomatik bulur.")]
+    [SerializeField] private bool autoFindLampsInRoom = true;
+
+    [Tooltip("Açıksa otomatik bulmada sadece PuzzleLamp / özel renkli lambaları alır; normal PendantLamp ışıklarını değiştirmez.")]
+    [SerializeField] private bool onlyPuzzleLamps = true;
+
     [Header("Şifre Sırası")]
     [Tooltip("Doğru basış sırası (butonların Button Id değerleri). Örn: 0, 2, 1")]
     [SerializeField] private int[] correctSequence = new int[] { 0, 1, 2 };
@@ -63,6 +73,27 @@ public class ButtonPuzzleManager : MonoBehaviour
 
         if (buttons == null || buttons.Length == 0)
             buttons = GetComponentsInChildren<PuzzleButton>(true);
+
+        if (autoFindLampsInRoom && (lamps == null || lamps.Length == 0))
+        {
+            Transform searchRoot = transform.parent != null ? transform.parent : transform;
+            PendantLampController[] foundLamps = searchRoot.GetComponentsInChildren<PendantLampController>(true);
+
+            if (onlyPuzzleLamps)
+            {
+                var filtered = new List<PendantLampController>();
+                foreach (PendantLampController lamp in foundLamps)
+                {
+                    if (lamp != null && (lamp.UseCustomColor || lamp.name.StartsWith("PuzzleLamp")))
+                        filtered.Add(lamp);
+                }
+                lamps = filtered.ToArray();
+            }
+            else
+            {
+                lamps = foundLamps;
+            }
+        }
     }
 
     private void OnEnable()
@@ -162,6 +193,8 @@ public class ButtonPuzzleManager : MonoBehaviour
             button.SetLocked(true, disableInteractable: true);
         }
 
+        SetAllLampsColor(solvedColor);
+
         PlaySound(solvedClip);
 
         if (targetDoor != null)
@@ -184,6 +217,8 @@ public class ButtonPuzzleManager : MonoBehaviour
             button.SetLocked(true, disableInteractable: false);
         }
 
+        SetAllLampsColor(wrongColor);
+
         PlaySound(wrongClip);
         onPuzzleFailed?.Invoke();
 
@@ -199,7 +234,33 @@ public class ButtonPuzzleManager : MonoBehaviour
             button.SetLocked(false, disableInteractable: false);
         }
 
+        ResetAllLampsColor();
+
         _enteredSequence.Clear();
+    }
+
+    private void SetAllLampsColor(Color color)
+    {
+        if (lamps == null)
+            return;
+
+        foreach (PendantLampController lamp in lamps)
+        {
+            if (lamp != null)
+                lamp.SetOverrideColor(color);
+        }
+    }
+
+    private void ResetAllLampsColor()
+    {
+        if (lamps == null)
+            return;
+
+        foreach (PendantLampController lamp in lamps)
+        {
+            if (lamp != null)
+                lamp.ResetOriginalColor();
+        }
     }
 
     private void SetAllButtonsLocked(bool locked, bool disableInteractable)
@@ -236,6 +297,8 @@ public class ButtonPuzzleManager : MonoBehaviour
             button.ResetOriginalColor();
             button.SetLocked(false, disableInteractable: false);
         }
+
+        ResetAllLampsColor();
     }
 
     private void PlaySound(AudioClip clip)

@@ -3,12 +3,16 @@ using UnityEngine;
 
 /// <summary>
 /// İskandinav tarzı sarkıt ahşap lambayı yönetir.
-/// Inspector'daki Cord Length kaydırıcısıyla kablo uzunluğunu gerçek zamanlı ayarlar
-/// ve pürüzsüz torna edilmiş ahşap abajur (WoodShade) mesh'ini oluşturur.
+/// Inspector'daki Cord Length ile kablo uzunluğunu, Bulb Color ile ampul & ışık rengini
+/// gerçek zamanlı (Edit Mode ve Play Mode'da) ayarlar.
 /// </summary>
 [ExecuteAlways]
 public class PendantLampController : MonoBehaviour
 {
+    private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+    private static readonly int ColorId = Shader.PropertyToID("_Color");
+    private static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
+
     [Header("Sarkıt Uzunluğu")]
     [Tooltip("Tavandan lamba başına kadar kablo uzunluğu (metre). Farklı uzunluklar için bunu değiştirin.")]
     [Range(0.25f, 6.0f)]
@@ -17,31 +21,104 @@ public class PendantLampController : MonoBehaviour
     [Tooltip("Siyah kablo kalınlığı (metre).")]
     [SerializeField] private float cordThickness = 0.014f;
 
+    [Header("Ampul & Işık Rengi (Bulmaca İçin)")]
+    [Tooltip("Açıksa bu lambaya özel renk uygulanır (diğer lambaları etkilemez).")]
+    [SerializeField] private bool useCustomColor = false;
+
+    [Tooltip("Ampulün ve ışığın rengi (örn: Sarı, Mor, Turuncu, Beyaz, Mavi).")]
+    [SerializeField] private Color bulbColor = new Color(1f, 0.91f, 0.78f, 1f);
+
+    [Tooltip("Buzlu cam ampulün parlama gücü.")]
+    [Range(0.5f, 4.0f)]
+    [SerializeField] private float emissionIntensity = 1.6f;
+
+    [Tooltip("Odaya yayılan Point Light'ın bu renge ne kadar boyanacağı (1 = tamamen renkli ışık, 0.5 = daha yumuşak).")]
+    [Range(0f, 1f)]
+    [SerializeField] private float lightTintStrength = 0.8f;
+
     [Header("Parça Referansları")]
     [SerializeField] private Transform cordTransform;
     [SerializeField] private Transform lampHeadTransform;
     [SerializeField] private MeshFilter woodShadeFilter;
+    [SerializeField] private Renderer glassGlobeRenderer;
+    [SerializeField] private Light lampLight;
 
     private static Mesh _sharedShadeMesh;
+    private static readonly Color DefaultWarmLight = new Color(1f, 0.91f, 0.78f, 1f);
+    private MaterialPropertyBlock _globePropBlock;
+    private bool _hasColorOverride;
+    private Color _overrideColor;
+
+    public bool UseCustomColor => useCustomColor;
 
     private void OnEnable()
     {
+        AutoFindReferences();
         EnsureShadeMesh();
         ApplyLength();
+        ApplyColor();
     }
 
     private void OnValidate()
     {
         cordLength = Mathf.Max(0.2f, cordLength);
         cordThickness = Mathf.Clamp(cordThickness, 0.005f, 0.05f);
+        AutoFindReferences();
         EnsureShadeMesh();
         ApplyLength();
+        ApplyColor();
     }
 
     public void SetCordLength(float length)
     {
         cordLength = Mathf.Max(0.2f, length);
         ApplyLength();
+    }
+
+    public void SetBulbColor(Color color)
+    {
+        useCustomColor = true;
+        bulbColor = color;
+        ApplyColor();
+    }
+
+    /// <summary>
+    /// Bulmaca doğru/yanlış geri bildiriminde lambanın rengini geçici veya kalıcı olarak değiştirir.
+    /// </summary>
+    public void SetOverrideColor(Color color)
+    {
+        AutoFindReferences();
+        _hasColorOverride = true;
+        _overrideColor = color;
+        ApplyColor();
+    }
+
+    /// <summary>
+    /// Lambayı kendi orijinal ampul & ışık rengine döndürür.
+    /// </summary>
+    public void ResetOriginalColor()
+    {
+        AutoFindReferences();
+        _hasColorOverride = false;
+        ApplyColor();
+    }
+
+    private void AutoFindReferences()
+    {
+        if (lampHeadTransform == null)
+            return;
+
+        if (glassGlobeRenderer == null)
+        {
+            Transform globe = lampHeadTransform.Find("GlassGlobe");
+            if (globe != null)
+                glassGlobeRenderer = globe.GetComponent<Renderer>();
+        }
+
+        if (lampLight == null)
+        {
+            lampLight = lampHeadTransform.GetComponentInChildren<Light>(true);
+        }
     }
 
     private void ApplyLength()
@@ -56,6 +133,48 @@ public class PendantLampController : MonoBehaviour
         if (lampHeadTransform != null)
         {
             lampHeadTransform.localPosition = new Vector3(0f, -cordLength, 0f);
+        }
+    }
+
+    private void ApplyColor()
+    {
+        if (_globePropBlock == null)
+            _globePropBlock = new MaterialPropertyBlock();
+
+        if (_hasColorOverride)
+        {
+            ApplyColorToVisuals(_overrideColor, Mathf.Max(lightTintStrength, 0.85f));
+            return;
+        }
+
+        if (!useCustomColor)
+        {
+            if (glassGlobeRenderer != null)
+                glassGlobeRenderer.SetPropertyBlock(null);
+
+            if (lampLight != null)
+                lampLight.color = DefaultWarmLight;
+
+            return;
+        }
+
+        ApplyColorToVisuals(bulbColor, lightTintStrength);
+    }
+
+    private void ApplyColorToVisuals(Color color, float tintStrength)
+    {
+        if (glassGlobeRenderer != null)
+        {
+            glassGlobeRenderer.GetPropertyBlock(_globePropBlock);
+            _globePropBlock.SetColor(BaseColorId, color);
+            _globePropBlock.SetColor(ColorId, color);
+            _globePropBlock.SetColor(EmissionColorId, color * emissionIntensity);
+            glassGlobeRenderer.SetPropertyBlock(_globePropBlock);
+        }
+
+        if (lampLight != null)
+        {
+            lampLight.color = Color.Lerp(DefaultWarmLight, color, tintStrength);
         }
     }
 
@@ -77,8 +196,6 @@ public class PendantLampController : MonoBehaviour
     /// </summary>
     private static Mesh BuildTurnedWoodShadeMesh(int radialSegments)
     {
-        // (radius r, height y) profili: üst kablo girişinden (y=-0.024) dış kubbeye,
-        // yuvarlak alt kenardan dönerek iç kubbe tavanına kapanır.
         Vector2[] profile = new Vector2[]
         {
             // Üst yuvarlak kubbeli boyun (dome top)
@@ -117,7 +234,6 @@ public class PendantLampController : MonoBehaviour
         int rings = profile.Length;
         int cols = radialSegments + 1;
 
-        // Profil boyunca kümülatif yay uzunluğu (UV V koordinatı için)
         float[] vCoords = new float[rings];
         float totalLen = 0f;
         for (int i = 1; i < rings; i++)
@@ -131,14 +247,12 @@ public class PendantLampController : MonoBehaviour
                 vCoords[i] /= totalLen;
         }
 
-        // Profilin 2D dışa bakan normal vektörleri
         Vector2[] profileNormals = new Vector2[rings];
         for (int i = 0; i < rings; i++)
         {
             Vector2 prev = profile[Mathf.Max(0, i - 1)];
             Vector2 next = profile[Mathf.Min(rings - 1, i + 1)];
             Vector2 tangent = (next - prev).normalized;
-            // Saat yönünde dışa bakan normal: (-tangent.y, tangent.x)
             profileNormals[i] = new Vector2(-tangent.y, tangent.x).normalized;
         }
 
