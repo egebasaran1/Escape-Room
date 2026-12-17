@@ -11,6 +11,8 @@ public class HoopTrigger : MonoBehaviour
     [SerializeField] private string basketballTag = "Basketball";
     [Tooltip("Topun sadece yukarıdan aşağı düşerken basket sayılması için açık bırakın.")]
     [SerializeField] private bool requireDownwardMotion = true;
+    [Tooltip("Açıkken ilk baskette kutlama yapar. 3 aşamalı Oda 2 meydan okumasında kapatın.")]
+    [SerializeField] private bool singleScoreMode = true;
 
     [Header("Başarı Olayları")]
     [Tooltip("İsteğe bağlı: Basket olunca aktif edilecek Tebrikler UI objesi.")]
@@ -25,6 +27,8 @@ public class HoopTrigger : MonoBehaviour
     [SerializeField] private AudioClip celebrationClip;
     [SerializeField] private float celebrationDelay = 0.15f;
     [SerializeField] private AudioSource audioSource;
+    [Tooltip("Her geçerli baskette tetiklenir (3 aşamalı sistem için).")]
+    [SerializeField] private UnityEvent onAnyBasket;
     [SerializeField] private UnityEvent onScore;
 
     private bool _hasScored;
@@ -47,16 +51,30 @@ public class HoopTrigger : MonoBehaviour
                 return;
         }
 
-        // File sesi ve hafif sallanma animasyonu her başarılı geçişte çalışsın.
-        if (Time.time - _lastSwishTime >= 0.4f)
-        {
-            PlayClip(netSwishClip);
-            if (netAnimation != null)
-                netAnimation.PlaySwish();
-            _lastSwishTime = Time.time;
-        }
+        // Çift tetiklemeyi önlemek için 0.5 sn cooldown.
+        if (Time.time - _lastSwishTime < 0.5f)
+            return;
 
-        // Kutlama, konfeti ve görev tamamlama UI'ı sadece ilk baskette tetiklensin.
+        _lastSwishTime = Time.time;
+
+        PlayClip(netSwishClip);
+        if (netAnimation != null)
+            netAnimation.PlaySwish();
+
+        onAnyBasket?.Invoke();
+
+        // Tek basketlik modda ilk baskette final kutlamasını tetikle.
+        if (!singleScoreMode || _hasScored)
+            return;
+
+        TriggerFinalCelebration();
+    }
+
+    /// <summary>
+    /// Konfeti, kutlama sesi ve başarı UI ekranını tetikler (tekli modda veya 3. baskette çağrılır).
+    /// </summary>
+    public void TriggerFinalCelebration()
+    {
         if (_hasScored)
             return;
 
