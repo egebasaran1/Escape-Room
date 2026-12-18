@@ -14,6 +14,7 @@ public class BasketballRespawn : MonoBehaviour
     [SerializeField] private Transform respawnPoint;
     [SerializeField] private string floorTag = "Floor";
     [SerializeField] private float respawnDelay = 1.5f;
+    [SerializeField] private float liquidRespawnDelay = 0.4f;
     [SerializeField] private float fallResetY = -5f;
 
     private Rigidbody _rb;
@@ -56,13 +57,32 @@ public class BasketballRespawn : MonoBehaviour
 
         if (collision.gameObject.CompareTag(floorTag) && _respawnCoroutine == null)
         {
-            _respawnCoroutine = StartCoroutine(RespawnAfterDelay());
+            _respawnCoroutine = StartCoroutine(RespawnAfterDelay(respawnDelay));
         }
     }
 
-    private IEnumerator RespawnAfterDelay()
+    private void OnTriggerEnter(Collider other)
     {
-        yield return new WaitForSeconds(respawnDelay);
+        if (IsHeld())
+            return;
+
+        if (other.CompareTag(floorTag))
+        {
+            // Sıvıya girince sekmeden yavaşlayarak batsın ve kısa sürede dolapta yeniden doğsun.
+            _rb.linearVelocity *= 0.25f;
+            _rb.angularVelocity *= 0.25f;
+
+            if (_respawnCoroutine != null)
+            {
+                StopCoroutine(_respawnCoroutine);
+            }
+            _respawnCoroutine = StartCoroutine(RespawnAfterDelay(liquidRespawnDelay));
+        }
+    }
+
+    private IEnumerator RespawnAfterDelay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
 
         // Oyuncu bekleme süresinde topu tekrar yakaladıysa ışınlama.
         if (!IsHeld())
