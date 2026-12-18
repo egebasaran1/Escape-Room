@@ -17,11 +17,13 @@ public class SimulatorThrowHelper : MonoBehaviour
 
     private Rigidbody _rb;
     private XRGrabInteractable _grab;
+    private BasketballAimAssist _aimAssist;
 
     private void Awake()
     {
         _rb = GetComponent<Rigidbody>();
         _grab = GetComponent<XRGrabInteractable>();
+        _aimAssist = GetComponent<BasketballAimAssist>();
     }
 
     private void Update()
@@ -59,5 +61,8 @@ public class SimulatorThrowHelper : MonoBehaviour
 
         _rb.linearVelocity = throwVelocity;
         _rb.angularVelocity = -right.normalized * backspinSpeed;
+
+        if (_aimAssist != null && _aimAssist.enabled)
+            _aimAssist.ApplyAssistToCurrentVelocity();
     }
 }
