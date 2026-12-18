@@ -20,6 +20,7 @@ using UnityEngine.SceneManagement;
 public static class RoomThreePuzzleSetup
 {
     private const string ScenePath = "Assets/Scenes/RoomThree.unity";
+    private const string CustomTablePrefabPath = "Assets/Prefabs/RoomThree_Table.prefab";
     private const string TablePrefabPath = "Assets/Prefabs/masa.fbx";
     private const string ClueBoxPrefabPath = "Assets/Prefabs/ClueBox_Root.prefab";
     private const string KeypadPrefabPath = "Assets/Prefabs/Keypad_Root.prefab";
@@ -88,7 +89,8 @@ public static class RoomThreePuzzleSetup
         if (!scene.IsValid())
             throw new FileNotFoundException("Could not open scene at " + ScenePath);
 
-        GameObject tablePrefab = AssetDatabase.LoadAssetAtPath<GameObject>(TablePrefabPath);
+        GameObject tablePrefab = AssetDatabase.LoadAssetAtPath<GameObject>(CustomTablePrefabPath)
+            ?? AssetDatabase.LoadAssetAtPath<GameObject>(TablePrefabPath);
         GameObject clueBoxPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(ClueBoxPrefabPath);
         GameObject keypadPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(KeypadPrefabPath);
 
