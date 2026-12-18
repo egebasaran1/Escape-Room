@@ -1083,6 +1083,12 @@ MonoBehaviour:
   onPinWrong:
     m_PersistentCalls:
       m_Calls: []
+  audioSource: {fileID: 0}
+  keyPressClip: {fileID: 8300000, guid: 9acba45ab5017a94ba1c24021f16ae20, type: 3}
+  pinCorrectClip: {fileID: 8300000, guid: 5104ec32ca251354089af6513d4e6e14, type: 3}
+  pinWrongClip: {fileID: 8300000, guid: 91b63e7368ad48547a505f3487b9ba06, type: 3}
+  keyPressVolume: 0.75
+  resultVolume: 0.9
 --- !u!1 &2745303832784724264
 GameObject:
   m_ObjectHideFlags: 0
