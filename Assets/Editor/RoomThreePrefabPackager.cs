@@ -19,7 +19,7 @@ public static class RoomThreePrefabPackager
     private const string ScenePath = "Assets/Scenes/RoomThree.unity";
     private const string PrefabPath = "Assets/Prefabs/RoomThree_Root.prefab";
     private const string PrefabRootName = "RoomThree_Root";
-    private const string AppliedPrefKey = "EscapeRoom_RoomThree_PrefabPackaged_v2";
+    private const string AppliedPrefKey = "EscapeRoom_RoomThree_PrefabPackaged_v5";
 
     // Scene-level objects that should NOT be baked into the room prefab (each scene provides its own XR rig)
     private static readonly HashSet<string> SceneOnlyRootNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
@@ -122,20 +122,41 @@ public static class RoomThreePrefabPackager
             go.transform.SetParent(roomRoot.transform, worldPositionStays: true);
         }
 
-        // Attach automatic RoomThreeLightingZone so dropping RoomThree_Root into ANY bright scene preserves low-light mood
+        // Attach automatic RoomThreeLightingZone so RoomThree_Root preserves its low-light mood in any scene
         if (roomRoot.GetComponent<RoomThreeLightingZone>() == null)
             roomRoot.AddComponent<RoomThreeLightingZone>();
+
+        // Ensure Entry_Wall_West is removed & greybox PlayerSpawn_Marker arrow is hidden
+        RemoveEntryWestWall(roomRoot);
+        HideSpawnMarker(roomRoot);
 
         // Ensure KeypadController.onPinCorrect -> HingedExitDoorController.UnlockDoor() is cleanly wired inside RoomThree_Root
         EnsureInternalPuzzleWiring(roomRoot);
 
         // If RoomThree_Root is already a PrefabInstance of PrefabPath and no loose root objects were added,
-        // apply component additions straight to the prefab asset cleanly; otherwise save & connect!
+        // apply changes cleanly via PrefabUtility.LoadPrefabContents
         GameObject savedPrefab;
         if (PrefabUtility.IsPartOfPrefabInstance(roomRoot) &&
-            PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(roomRoot) == PrefabPath)
+            PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(roomRoot) == PrefabPath &&
+            roomObjects.Count == 0)
         {
-            PrefabUtility.ApplyPrefabInstance(roomRoot, InteractionMode.AutomatedAction);
+            GameObject prefabContents = PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                RemoveEntryWestWall(prefabContents);
+                HideSpawnMarker(prefabContents);
+                if (prefabContents.GetComponent<RoomThreeLightingZone>() == null)
+                    prefabContents.AddComponent<RoomThreeLightingZone>();
+                AudioSource leftoverAmbient = prefabContents.GetComponent<AudioSource>();
+                if (leftoverAmbient != null)
+                    UnityEngine.Object.DestroyImmediate(leftoverAmbient);
+                EnsureInternalPuzzleWiring(prefabContents);
+                PrefabUtility.SaveAsPrefabAsset(prefabContents, PrefabPath);
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(prefabContents);
+            }
             savedPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
         }
         else
@@ -165,6 +186,30 @@ public static class RoomThreePrefabPackager
         Selection.activeObject = savedPrefab;
         EditorGUIUtility.PingObject(savedPrefab);
         Debug.Log($"[RoomThreePrefabPackager] Successfully packaged '{PrefabPath}' ({savedPrefab.transform.childCount} child groups) and connected RoomThree.unity!");
+    }
+
+    private static void RemoveEntryWestWall(GameObject root)
+    {
+        if (root == null)
+            return;
+
+        Transform walls = root.transform.Find("RoomThree_Greybox/Walls");
+        if (walls == null)
+            return;
+
+        Transform westWall = walls.Find("Entry_Wall_West");
+        if (westWall != null && !PrefabUtility.IsPartOfPrefabInstance(westWall.gameObject))
+            UnityEngine.Object.DestroyImmediate(westWall.gameObject);
+    }
+
+    private static void HideSpawnMarker(GameObject root)
+    {
+        if (root == null)
+            return;
+
+        Transform marker = root.transform.Find("RoomThree_Greybox/Markers/PlayerSpawn_Marker");
+        if (marker != null && marker.gameObject.activeSelf)
+            marker.gameObject.SetActive(false);
     }
 
     private static void EnsureInternalPuzzleWiring(GameObject roomRoot)

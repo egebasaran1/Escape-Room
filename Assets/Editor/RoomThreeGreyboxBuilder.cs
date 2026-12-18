@@ -335,8 +335,7 @@ public static class RoomThreeGreyboxBuilder
         float t = WallThickness;
         float h = WallHeight;
 
-        // 1. Entry Corridor (X: -3.6..0.0, Z: 4.0..6.4)
-        CreateBoxBounds(wallsParent, "Entry_Wall_West",  -3.6f - t, -3.6f, 0f, h,  4.0f - t,  6.4f + t, mats.Wall);
+        // 1. Entry Corridor (X: -3.6..0.0, Z: 4.0..6.4) — West entry left open to connect to previous room
         CreateBoxBounds(wallsParent, "Entry_Wall_North", -3.6f,      0.0f, 0f, h,  6.4f,      6.4f + t, mats.Wall);
         CreateBoxBounds(wallsParent, "Entry_Wall_South", -3.6f,      0.0f, 0f, h,  4.0f - t,  4.0f,     mats.Wall);
 
