@@ -141,6 +141,7 @@ public class Room2BasketChallenge : MonoBehaviour
             MaterialPropertyBlock mpb = new MaterialPropertyBlock();
             ledRenderers[i].GetPropertyBlock(mpb);
             mpb.SetColor("_BaseColor", c);
+            mpb.SetColor("_EmissionColor", c * (i < _currentStage ? 2.2f : 0.45f));
             ledRenderers[i].SetPropertyBlock(mpb);
         }
     }
