@@ -179,6 +179,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7635826562936255635, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3701ab63cbd4ed94f808f8e17be4b8cd, type: 2}
+    - target: {fileID: -7635826562936255635, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 271a6a2f8e6062e43bf4722090089fe3, type: 2}
     - target: {fileID: 919132149155446097, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
       propertyPath: m_Name
       value: Modern_Railing (10)
@@ -498,6 +506,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7635826562936255635, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3701ab63cbd4ed94f808f8e17be4b8cd, type: 2}
+    - target: {fileID: -7635826562936255635, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 271a6a2f8e6062e43bf4722090089fe3, type: 2}
     - target: {fileID: 919132149155446097, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
       propertyPath: m_Name
       value: Modern_Railing (4)
@@ -855,6 +871,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7635826562936255635, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3701ab63cbd4ed94f808f8e17be4b8cd, type: 2}
+    - target: {fileID: -7635826562936255635, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 271a6a2f8e6062e43bf4722090089fe3, type: 2}
     - target: {fileID: 919132149155446097, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
       propertyPath: m_Name
       value: Modern_Railing
@@ -1398,6 +1422,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7635826562936255635, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3701ab63cbd4ed94f808f8e17be4b8cd, type: 2}
+    - target: {fileID: -7635826562936255635, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 271a6a2f8e6062e43bf4722090089fe3, type: 2}
     - target: {fileID: 919132149155446097, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
       propertyPath: m_Name
       value: Modern_Railing (8)
@@ -2164,6 +2196,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7635826562936255635, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3701ab63cbd4ed94f808f8e17be4b8cd, type: 2}
+    - target: {fileID: -7635826562936255635, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 271a6a2f8e6062e43bf4722090089fe3, type: 2}
     - target: {fileID: 919132149155446097, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
       propertyPath: m_Name
       value: Modern_Railing (6)
@@ -3000,6 +3040,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7635826562936255635, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3701ab63cbd4ed94f808f8e17be4b8cd, type: 2}
+    - target: {fileID: -7635826562936255635, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 271a6a2f8e6062e43bf4722090089fe3, type: 2}
     - target: {fileID: 919132149155446097, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
       propertyPath: m_Name
       value: Modern_Railing (9)
@@ -3637,6 +3685,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7635826562936255635, guid: a8bf44ab2ecfa3b4cb6c42361fde75cf, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3701ab63cbd4ed94f808f8e17be4b8cd, type: 2}
+    - target: {fileID: -7635826562936255635, guid: a8bf44ab2ecfa3b4cb6c42361fde75cf, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 19aefe6ae8e1b3349b2bf87f5db62571, type: 2}
     - target: {fileID: 919132149155446097, guid: a8bf44ab2ecfa3b4cb6c42361fde75cf, type: 3}
       propertyPath: m_Name
       value: Ceiling_Rail
@@ -3781,6 +3837,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7635826562936255635, guid: a1e7d8f9d1455514cb8d7b333975954b, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -7635826562936255635, guid: a1e7d8f9d1455514cb8d7b333975954b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4ec9ce7a06d07b841ad97e83c7c79f59, type: 2}
+    - target: {fileID: -7635826562936255635, guid: a1e7d8f9d1455514cb8d7b333975954b, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3701ab63cbd4ed94f808f8e17be4b8cd, type: 2}
+    - target: {fileID: -7635826562936255635, guid: a1e7d8f9d1455514cb8d7b333975954b, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 271a6a2f8e6062e43bf4722090089fe3, type: 2}
     - target: {fileID: 919132149155446097, guid: a1e7d8f9d1455514cb8d7b333975954b, type: 3}
       propertyPath: m_Name
       value: Modern_Bridge
@@ -4169,6 +4241,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7635826562936255635, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3701ab63cbd4ed94f808f8e17be4b8cd, type: 2}
+    - target: {fileID: -7635826562936255635, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 271a6a2f8e6062e43bf4722090089fe3, type: 2}
     - target: {fileID: 919132149155446097, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
       propertyPath: m_Name
       value: Modern_Railing (7)
@@ -4399,6 +4479,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7635826562936255635, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3701ab63cbd4ed94f808f8e17be4b8cd, type: 2}
+    - target: {fileID: -7635826562936255635, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 271a6a2f8e6062e43bf4722090089fe3, type: 2}
     - target: {fileID: 919132149155446097, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
       propertyPath: m_Name
       value: Modern_Railing (11)
@@ -6249,6 +6337,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7635826562936255635, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3701ab63cbd4ed94f808f8e17be4b8cd, type: 2}
+    - target: {fileID: -7635826562936255635, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 271a6a2f8e6062e43bf4722090089fe3, type: 2}
     - target: {fileID: 919132149155446097, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
       propertyPath: m_Name
       value: Modern_Railing (5)
@@ -6440,6 +6536,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7635826562936255635, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3701ab63cbd4ed94f808f8e17be4b8cd, type: 2}
+    - target: {fileID: -7635826562936255635, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 271a6a2f8e6062e43bf4722090089fe3, type: 2}
     - target: {fileID: 919132149155446097, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
       propertyPath: m_Name
       value: Modern_Railing (1)
@@ -6832,6 +6936,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7635826562936255635, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3701ab63cbd4ed94f808f8e17be4b8cd, type: 2}
+    - target: {fileID: -7635826562936255635, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 271a6a2f8e6062e43bf4722090089fe3, type: 2}
     - target: {fileID: 919132149155446097, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
       propertyPath: m_Name
       value: Modern_Railing (3)
@@ -7110,6 +7222,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7635826562936255635, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3701ab63cbd4ed94f808f8e17be4b8cd, type: 2}
+    - target: {fileID: -7635826562936255635, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 271a6a2f8e6062e43bf4722090089fe3, type: 2}
     - target: {fileID: 919132149155446097, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
       propertyPath: m_Name
       value: Modern_Railing (2)
@@ -7208,6 +7328,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7635826562936255635, guid: e853edb23b37a8b488e9f96582c20de5, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3701ab63cbd4ed94f808f8e17be4b8cd, type: 2}
+    - target: {fileID: -7635826562936255635, guid: e853edb23b37a8b488e9f96582c20de5, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 19aefe6ae8e1b3349b2bf87f5db62571, type: 2}
     - target: {fileID: 919132149155446097, guid: e853edb23b37a8b488e9f96582c20de5, type: 3}
       propertyPath: m_Name
       value: Hoop_Trolley

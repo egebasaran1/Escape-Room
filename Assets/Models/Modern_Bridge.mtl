@@ -1,0 +1,9 @@
+newmtl Bridge_Deck
+Kd 0.8 0.8 0.8
+
+newmtl Bridge_Metal
+Kd 0.8 0.8 0.8
+
+newmtl Bridge_Glass
+Kd 0.8 0.8 0.8
+

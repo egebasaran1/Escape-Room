@@ -1,3 +1,4 @@
+mtllib Modern_Railing.mtl
 # Modern 2m Architectural Glass & Steel Railing (Fixed Normals)
 v -1.020000 0.000000 0.060000
 v -0.900000 0.000000 0.060000
@@ -1407,7 +1408,7 @@ vt 0.000000 0.000000
 vt 1.000000 0.000000
 vt 1.000000 1.000000
 vt 0.000000 1.000000
-o Railing_Metal
+usemtl Railing_Metal
 f 1/1 2/2 3/3
 f 1/1 3/3 4/4
 f 5/5 6/6 7/7
@@ -1716,7 +1717,7 @@ f 649/649 650/650 651/651
 f 649/649 651/651 652/652
 f 653/653 654/654 655/655
 f 653/653 655/655 656/656
-o Railing_Glass
+usemtl Railing_Glass
 f 657/657 658/658 659/659
 f 657/657 659/659 660/660
 f 661/661 662/662 663/663
