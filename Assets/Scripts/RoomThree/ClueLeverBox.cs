@@ -25,6 +25,12 @@ public class ClueLeverBox : XRBaseInteractable
     [SerializeField] private float hapticDuration = 0.1f;
     public UnityEvent onPaperDispensed;
 
+    [Header("Ses (Opsiyonel)")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip leverPullClip;
+    [Range(0f, 1f)]
+    [SerializeField] private float soundVolume = 0.9f;
+
     private Transform _referenceSpace;
     private XRGrabInteractable _paperGrab;
     private Rigidbody _paperRb;
@@ -54,6 +60,18 @@ public class ClueLeverBox : XRBaseInteractable
 
             cluePaper.localPosition = paperHiddenLocalPos;
             cluePaper.gameObject.SetActive(false);
+        }
+
+        if (audioSource == null)
+            audioSource = GetComponent<AudioSource>();
+
+        if (audioSource == null)
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+            audioSource.playOnAwake = false;
+            audioSource.spatialBlend = 0.85f;
+            audioSource.minDistance = 1.5f;
+            audioSource.maxDistance = 14f;
         }
     }
 
@@ -95,6 +113,9 @@ public class ClueLeverBox : XRBaseInteractable
 
         if (interactorsSelecting.Count > 0 && interactorsSelecting[0] is XRBaseInputInteractor inputInteractor)
             inputInteractor.SendHapticImpulse(hapticAmplitude, hapticDuration);
+
+        if (leverPullClip != null && audioSource != null)
+            audioSource.PlayOneShot(leverPullClip, soundVolume);
 
         onPaperDispensed?.Invoke();
 

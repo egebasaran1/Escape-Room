@@ -22,9 +22,34 @@ public class KeypadController : MonoBehaviour
     public UnityEvent onPinCorrect;
     public UnityEvent onPinWrong;
 
+    [Header("Sesler (Opsiyonel)")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip keyPressClip;
+    [SerializeField] private AudioClip pinCorrectClip;
+    [SerializeField] private AudioClip pinWrongClip;
+    [Range(0f, 1f)]
+    [SerializeField] private float keyPressVolume = 0.75f;
+    [Range(0f, 1f)]
+    [SerializeField] private float resultVolume = 0.9f;
+
     private string _currentInput = "";
     private bool _isSolved;
     private Coroutine _feedbackRoutine;
+
+    private void Awake()
+    {
+        if (audioSource == null)
+            audioSource = GetComponent<AudioSource>();
+
+        if (audioSource == null)
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+            audioSource.playOnAwake = false;
+            audioSource.spatialBlend = 0.85f;
+            audioSource.minDistance = 1.5f;
+            audioSource.maxDistance = 14f;
+        }
+    }
 
     private void Start()
     {
@@ -46,6 +71,7 @@ public class KeypadController : MonoBehaviour
 
         if (key == "C")
         {
+            PlayClip(keyPressClip, keyPressVolume, pitch: 0.85f);
             _currentInput = "";
             ResetDisplay();
             return;
@@ -59,6 +85,7 @@ public class KeypadController : MonoBehaviour
 
         if (_currentInput.Length < maxDigits)
         {
+            PlayClip(keyPressClip, keyPressVolume, pitch: 1.0f);
             _currentInput += key;
             UpdateDisplay();
         }
@@ -70,6 +97,7 @@ public class KeypadController : MonoBehaviour
         {
             _isSolved = true;
             SetLcd("OPEN", successColor);
+            PlayClip(pinCorrectClip, resultVolume, pitch: 1.0f);
             Debug.Log("[KeypadController] PIN doğru!");
             onPinCorrect?.Invoke();
         }
@@ -77,10 +105,20 @@ public class KeypadController : MonoBehaviour
         {
             _currentInput = "";
             SetLcd("ERR", errorColor);
+            PlayClip(pinWrongClip, resultVolume, pitch: 1.0f);
             Debug.Log("[KeypadController] Hatalı PIN!");
             onPinWrong?.Invoke();
             _feedbackRoutine = StartCoroutine(ResetAfterDelay(1f));
         }
+    }
+
+    private void PlayClip(AudioClip clip, float volume, float pitch)
+    {
+        if (clip == null || audioSource == null)
+            return;
+
+        audioSource.pitch = pitch;
+        audioSource.PlayOneShot(clip, volume);
     }
 
     private void UpdateDisplay()
