@@ -161,6 +161,7 @@ public static class RoomThreeGreyboxBuilder
         RoomThreeWallApplier.ApplyToOpenRoomThreeScene(scene);
         RoomThreeFloorCeilingApplier.ApplyToOpenRoomThreeScene(scene);
         BuildExitDoor(exitDoorParent, mats);
+        RoomThreeDoorBuilder.BuildIntoOpenScene(scene);
         BuildMarkers(markersParent, mats);
 
         SetupFlashlight(scene);
