@@ -159,6 +159,7 @@ public static class RoomThreeGreyboxBuilder
         BuildFloorsAndCeilings(floorsParent, ceilingParent, mats);
         BuildWalls(wallsParent, mats);
         RoomThreeWallApplier.ApplyToOpenRoomThreeScene(scene);
+        RoomThreeFloorCeilingApplier.ApplyToOpenRoomThreeScene(scene);
         BuildExitDoor(exitDoorParent, mats);
         BuildMarkers(markersParent, mats);
 
