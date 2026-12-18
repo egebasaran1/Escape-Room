@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 /// <summary>
 /// Basketbol potası çemberinin içindeki Trigger alanına yerleştirilir.
@@ -43,6 +44,11 @@ public class HoopTrigger : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag(basketballTag))
+            return;
+
+        // Top elde veya lazer ucunda tutuluyorken potaya sokulursa hile sayılır -> basket sayma.
+        XRGrabInteractable grab = other.GetComponentInParent<XRGrabInteractable>();
+        if (grab != null && grab.isSelected)
             return;
 
         if (requireDownwardMotion && other.attachedRigidbody != null)
