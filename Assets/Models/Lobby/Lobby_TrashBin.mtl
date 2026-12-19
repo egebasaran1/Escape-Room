@@ -1,0 +1,8 @@
+newmtl Bin_Stainless
+Kd 0.740 0.770 0.810
+d 1.0
+
+newmtl Bin_Dark
+Kd 0.140 0.150 0.180
+d 1.0
+
