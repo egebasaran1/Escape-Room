@@ -219,21 +219,23 @@ public class VRMainMenuController : MonoBehaviour
         if (howToControlsHeaderText != null) howToControlsHeaderText.text = en ? "VR CONTROLS" : "VR KONTROLLERİ";
         if (howToGoalHeaderText != null) howToGoalHeaderText.text = en ? "ESCAPE PROTOCOL" : "KAÇIŞ REHBERİ";
 
-        string[] badgesTr = { "SOL", "SAĞ", "GRIP", "TRIG" };
-        string[] badgesEn = { "L-JOY", "R-JOY", "GRIP", "TRIG" };
+        string[] badgesTr = { "SOL", "SAĞ", "GRIP", "TRIG", "MENU" };
+        string[] badgesEn = { "L-JOY", "R-JOY", "GRIP", "TRIG", "MENU" };
         string[] descsTr =
         {
             "<b>Yürüme</b>\nOdada serbestçe hareket et",
             "<b>Bakış / Dönüş</b>\nEtrafına dön (Ayarlardan değişir)",
             "<b>Tut & Fırlat</b>\nAnahtar, top ve eşyaları al",
-            "<b>Etkileşim</b>\nMenülere ve düğmelere tıkla"
+            "<b>Etkileşim</b>\nMenülere ve düğmelere tıkla",
+            "<b>Duraklatma Menüsü</b>\nSol Menü tuşu ile açıp kapat"
         };
         string[] descsEn =
         {
             "<b>Movement</b>\nWalk freely around the room",
             "<b>Turn View</b>\nRotate camera (Snap / Smooth)",
             "<b>Grab & Throw</b>\nPick up keys, ball & items",
-            "<b>Interact</b>\nClick menus & press buttons"
+            "<b>Interact</b>\nClick menus & press buttons",
+            "<b>Pause Menu</b>\nPress Left Menu button to toggle"
         };
         string[] goalsTr =
         {

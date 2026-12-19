@@ -17,7 +17,7 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 /// </summary>
 public static class VRGameSaveManager
 {
-    private const string SaveJsonKey = "EscapeRoom_SaveData_v1";
+    private const string SaveJsonKey = "EscapeRoom_SaveData_v2";
 
     [Serializable]
     private class SaveData
@@ -185,9 +185,29 @@ public static class VRGameSaveManager
             elapsedSeconds = CurrentElapsedSeconds
         };
 
-        // 1) Oyuncu konumu ve yönü (XR Origin)
-        Transform playerRoot = FindPlayerRoot();
-        if (playerRoot != null)
+        // 1) Oyuncu konumu ve yönü (gerçek kamera XZ konumu + ayak altındaki sağlam zemin Y)
+        XROrigin xrOrigin = UnityEngine.Object.FindFirstObjectByType<XROrigin>();
+        Transform playerRoot = xrOrigin != null ? xrOrigin.transform : FindPlayerRoot();
+        Camera cam = (xrOrigin != null && xrOrigin.Camera != null) ? xrOrigin.Camera : Camera.main;
+
+        if (cam != null && playerRoot != null)
+        {
+            Vector3 camPos = cam.transform.position;
+            float floorY = TryFindWalkableFloorY(
+                new Vector3(camPos.x, camPos.y + 0.25f, camPos.z),
+                playerRoot,
+                out float hitY)
+                ? hitY
+                : playerRoot.position.y;
+
+            data.playerPosition = new Vector3(camPos.x, floorY, camPos.z);
+
+            Vector3 flatFwd = Vector3.ProjectOnPlane(cam.transform.forward, Vector3.up);
+            data.playerYaw = flatFwd.sqrMagnitude > 0.001f
+                ? Quaternion.LookRotation(flatFwd.normalized, Vector3.up).eulerAngles.y
+                : playerRoot.eulerAngles.y;
+        }
+        else if (playerRoot != null)
         {
             data.playerPosition = playerRoot.position;
             data.playerYaw = playerRoot.eulerAngles.y;
@@ -347,12 +367,20 @@ public static class VRGameSaveManager
                 UnityEngine.Object.Destroy(tr.gameObject);
         }
 
-        // 3) Oda 1 sürgülü kapıları aç
+        // 3) Oda 1 sürgülü kapıları animasyonsuz ve sessiz şekilde anında açık konuma getir
         foreach (string path in data.openedSlidingDoors)
         {
             Transform tr = FindByHierarchyPath(path);
             if (tr != null && tr.TryGetComponent<SlidingDoorController>(out var door))
+            {
+                float origDur = GetPrivateField<float>(door, "openDuration");
+                AudioClip origClip = GetPrivateField<AudioClip>(door, "openClip");
+                SetPrivateField(door, "openDuration", 0f);
+                SetPrivateField(door, "openClip", null);
                 door.OpenDoor();
+                SetPrivateField(door, "openDuration", origDur);
+                SetPrivateField(door, "openClip", origClip);
+            }
         }
 
         // 4) Oda 1 buton bulmacasını çözülmüş yap
@@ -393,16 +421,23 @@ public static class VRGameSaveManager
             }
         }
 
-        // 6) Oda 3 menteşeli kapı
+        // 6) Oda 3 menteşeli kapı (sessiz)
         foreach (HingedDoorState st in data.hingedDoors)
         {
             Transform tr = FindByHierarchyPath(st.path);
             if (tr != null && tr.TryGetComponent<HingedExitDoorController>(out var door))
             {
                 if (st.isOpen)
+                {
                     door.OpenDoorForTest();
+                }
                 else if (st.isUnlocked)
+                {
+                    AudioClip origClip = GetPrivateField<AudioClip>(door, "unlockClip");
+                    SetPrivateField(door, "unlockClip", null);
                     door.UnlockDoor();
+                    SetPrivateField(door, "unlockClip", origClip);
+                }
             }
         }
 
@@ -429,13 +464,17 @@ public static class VRGameSaveManager
             }
         }
 
-        // 8) Kilitli dolaplar
+        // 8) Kilitli dolaplar (sessiz)
         foreach (string path in data.unlockedCabinets)
         {
             Transform tr = FindByHierarchyPath(path);
             if (tr != null && tr.TryGetComponent<CabinetLockController>(out var cab))
             {
+                AudioClip origClip = GetPrivateField<AudioClip>(cab, "unlockClip");
+                SetPrivateField(cab, "unlockClip", null);
                 cab.UnlockDoorNow();
+                SetPrivateField(cab, "unlockClip", origClip);
+
                 XRGrabInteractable itemGrab = GetPrivateField<XRGrabInteractable>(cab, "interiorItemGrab");
                 if (itemGrab != null)
                     itemGrab.enabled = true;
@@ -454,45 +493,238 @@ public static class VRGameSaveManager
             }
         }
 
-        // 9) Oda 2 basketbol aşamaları (pota konumu, LED, bariyer, köprü, çıkış kapısı)
+        // 9) Oda 2 basketbol aşamaları (pota konumu, LED, bariyer, köprü ve çıkış kapısı — animasyonsuz anında)
         foreach (BasketStageState st in data.basketChallenges)
         {
             Transform tr = FindByHierarchyPath(st.path);
             if (tr != null && tr.TryGetComponent<Room2BasketChallenge>(out var basket))
-            {
-                for (int i = 0; i < st.stage; i++)
-                    basket.OnBasketScored();
-            }
+                RestoreBasketChallengeImmediate(basket, st.stage);
         }
 
-        // 10) Oda 2 çıkış kapısı (ek güvence)
+        // 10) Oda 2 çıkış kapısı (animasyonsuz anında açık konuma getir)
         foreach (string path in data.openedExitDoors)
         {
             Transform tr = FindByHierarchyPath(path);
             if (tr != null && tr.TryGetComponent<SlidingExitDoor>(out var exitDoor))
-                exitDoor.OpenDoor();
+                OpenExitDoorImmediate(exitDoor);
         }
 
-        // 11) Oyuncuyu kaydettiği konuma taşı
-        Transform playerRoot = FindPlayerRoot();
-        if (playerRoot != null)
-        {
-            CharacterController cc = playerRoot.GetComponent<CharacterController>();
-            bool ccWasEnabled = cc != null && cc.enabled;
-            if (ccWasEnabled) cc.enabled = false;
+        // Köprü/kapı collider dönüşümleri fizik motoruna işlensin ki oyuncu köprü üstündeyse bile zemin bulunsun
+        Physics.SyncTransforms();
 
-            playerRoot.position = data.playerPosition;
-            playerRoot.rotation = Quaternion.Euler(0f, data.playerYaw, 0f);
-            Physics.SyncTransforms();
-
-            if (ccWasEnabled) cc.enabled = true;
-        }
+        // 11) Oyuncuyu kaydettiği konuma güvenli şekilde taşı (zemin doğrulamalı + XR Origin uyumlu)
+        yield return new WaitForFixedUpdate();
+        yield return TeleportPlayerSafelyRoutine(data.playerPosition, data.playerYaw);
 
         // Kısa bir an sonra kullanıcı ses seviyesini geri aç
         yield return new WaitForSecondsRealtime(0.25f);
         AudioListener.volume = VRGameSettings.MasterVolume;
 
-        Debug.Log($"[VRGameSaveManager] Kayıt geri yüklendi (Süre: {data.elapsedSeconds:F1}s).");
+        Debug.Log($"[VRGameSaveManager] Kayıt geri yüklendi (Süre: {data.elapsedSeconds:F1}s, Konum: {data.playerPosition}).");
+    }
+
+    private static void RestoreBasketChallengeImmediate(Room2BasketChallenge basket, int stage)
+    {
+        if (basket == null || stage <= 0)
+            return;
+
+        Transform[] hoopPositions = GetPrivateField<Transform[]>(basket, "hoopPositions");
+        int totalStages = (hoopPositions != null && hoopPositions.Length > 0) ? hoopPositions.Length : 3;
+        int clampedStage = Mathf.Clamp(stage, 0, totalStages);
+
+        SetPrivateField(basket, "_currentStage", clampedStage);
+
+        MethodInfo updateLeds = typeof(Room2BasketChallenge).GetMethod("UpdateLeds", BindingFlags.NonPublic | BindingFlags.Instance);
+        updateLeds?.Invoke(basket, null);
+
+        // Potayı animasyonsuz doğrudan hedef noktaya koy
+        Transform hoopTr = GetPrivateField<Transform>(basket, "hoopTransform");
+        if (hoopTr != null && hoopPositions != null && hoopPositions.Length > 0)
+        {
+            int posIdx = Mathf.Clamp(clampedStage, 0, hoopPositions.Length - 1);
+            if (hoopPositions[posIdx] != null)
+            {
+                Vector3 targetPos = hoopPositions[posIdx].position;
+                hoopTr.position = targetPos;
+                SetPrivateField(basket, "_hoopTargetPos", targetPos);
+                SetPrivateField(basket, "_moveHoop", false);
+            }
+        }
+
+        if (clampedStage >= totalStages)
+        {
+            SetPrivateField(basket, "_isCompleted", true);
+
+            GameObject safetyBarrier = GetPrivateField<GameObject>(basket, "safetyBarrier");
+            if (safetyBarrier != null)
+                safetyBarrier.SetActive(false);
+
+            // Köprüyü animasyonsuz %100 açık hale getir
+            Transform bridgeTr = GetPrivateField<Transform>(basket, "bridgeTransform");
+            bool telescopic = GetPrivateField<bool>(basket, "telescopicBridge");
+            if (bridgeTr != null)
+            {
+                bridgeTr.gameObject.SetActive(true);
+                if (telescopic)
+                {
+                    Vector3 fullScale = GetPrivateField<Vector3>(basket, "_bridgeFullScale");
+                    Vector3 nearEdge = GetPrivateField<Vector3>(basket, "_bridgeNearEdge");
+                    Vector3 extendDir = GetPrivateField<Vector3>(basket, "_bridgeExtendDir");
+                    float halfLen = GetPrivateField<float>(basket, "_bridgeHalfLength");
+
+                    SetPrivateField(basket, "_bridgeProgress", 1f);
+                    bridgeTr.localScale = fullScale;
+                    bridgeTr.position = nearEdge + extendDir * halfLen;
+                }
+                else
+                {
+                    Transform openTarget = GetPrivateField<Transform>(basket, "bridgeOpenTarget");
+                    if (openTarget != null)
+                        bridgeTr.position = openTarget.position;
+                }
+            }
+
+            // Çıkış kapısını animasyonsuz anında aç
+            SlidingExitDoor exitDoor = GetPrivateField<SlidingExitDoor>(basket, "slidingExitDoor");
+            if (exitDoor != null)
+                OpenExitDoorImmediate(exitDoor);
+
+            Transform exitDoorTr = GetPrivateField<Transform>(basket, "exitDoorTransform");
+            Transform exitDoorOpenTarget = GetPrivateField<Transform>(basket, "exitDoorOpenTarget");
+            if (exitDoorTr != null && exitDoorOpenTarget != null)
+                exitDoorTr.position = exitDoorOpenTarget.position;
+        }
+    }
+
+    private static void OpenExitDoorImmediate(SlidingExitDoor exitDoor)
+    {
+        if (exitDoor == null)
+            return;
+
+        SetPrivateField(exitDoor, "_isOpening", true);
+        SetPrivateField(exitDoor, "_progress", 1f);
+
+        OcclusionPortal portal = GetPrivateField<OcclusionPortal>(exitDoor, "occlusionPortal");
+        if (portal != null)
+            portal.open = true;
+
+        MethodInfo setLed = typeof(SlidingExitDoor).GetMethod("SetStatusLed", BindingFlags.NonPublic | BindingFlags.Instance);
+        setLed?.Invoke(exitDoor, new object[] { true });
+
+        Transform leftLeaf = GetPrivateField<Transform>(exitDoor, "leftLeaf");
+        Transform rightLeaf = GetPrivateField<Transform>(exitDoor, "rightLeaf");
+        Vector3 leftClosed = GetPrivateField<Vector3>(exitDoor, "_leftClosedLocalPos");
+        Vector3 rightClosed = GetPrivateField<Vector3>(exitDoor, "_rightClosedLocalPos");
+        float slideDist = GetPrivateField<float>(exitDoor, "slideDistance");
+
+        if (leftLeaf != null)
+            leftLeaf.localPosition = leftClosed + Vector3.right * slideDist;
+        if (rightLeaf != null)
+            rightLeaf.localPosition = rightClosed + Vector3.left * slideDist;
+    }
+
+    private static IEnumerator TeleportPlayerSafelyRoutine(Vector3 savedFeetPos, float savedYaw)
+    {
+        XROrigin xrOrigin = UnityEngine.Object.FindFirstObjectByType<XROrigin>();
+        Transform playerRoot = xrOrigin != null ? xrOrigin.transform : FindPlayerRoot();
+        if (playerRoot == null)
+            yield break;
+
+        // Kayıtlı XZ altında gerçekten yürünebilir zemin var mı kontrol et (boşluğa düşmeyi önle)
+        if (!TryFindWalkableFloorY(new Vector3(savedFeetPos.x, savedFeetPos.y + 1.6f, savedFeetPos.z), playerRoot, out float floorY))
+        {
+            Debug.LogWarning($"[VRGameSaveManager] Kayıtlı konumun ({savedFeetPos}) altında zemin bulunamadı; varsayılan başlangıç konumunda kalındı.");
+            yield break;
+        }
+
+        float safeFloorY = floorY + 0.08f;
+
+        // CharacterController ve GravityProvider'ı ışınlama süresince kapat (hız birikmesini ve zemin içine girmeyi önle)
+        CharacterController cc = playerRoot.GetComponentInChildren<CharacterController>();
+        bool ccWasEnabled = cc != null && cc.enabled;
+        if (ccWasEnabled) cc.enabled = false;
+
+        List<Behaviour> disabledGravityProviders = new List<Behaviour>();
+        foreach (Behaviour b in playerRoot.GetComponentsInChildren<Behaviour>(true))
+        {
+            if (b != null && b.enabled && b.GetType().Name.Contains("GravityProvider"))
+            {
+                b.enabled = false;
+                disabledGravityProviders.Add(b);
+            }
+        }
+
+        if (xrOrigin != null && xrOrigin.Camera != null)
+        {
+            // 1) Önce kameranın baktığı yönü ayarla
+            Vector3 targetForward = Quaternion.Euler(0f, savedYaw, 0f) * Vector3.forward;
+            xrOrigin.MatchOriginUpCameraForward(Vector3.up, targetForward);
+
+            // 2) Ardından kameranın dünya XZ konumunu ve ayak yüksekliğini tam olarak hedefin üstüne oturt
+            float camHeight = Mathf.Max(0.4f, xrOrigin.CameraInOriginSpaceHeight);
+            Vector3 desiredCamWorldPos = new Vector3(savedFeetPos.x, safeFloorY + camHeight, savedFeetPos.z);
+            xrOrigin.MoveCameraToWorldLocation(desiredCamWorldPos);
+
+            // Origin Y yüksekliğinin zeminin altına inmemesini garantiye al
+            if (xrOrigin.transform.position.y < safeFloorY)
+            {
+                Vector3 p = xrOrigin.transform.position;
+                p.y = safeFloorY;
+                xrOrigin.transform.position = p;
+            }
+        }
+        else
+        {
+            playerRoot.position = new Vector3(savedFeetPos.x, safeFloorY, savedFeetPos.z);
+            playerRoot.rotation = Quaternion.Euler(0f, savedYaw, 0f);
+        }
+
+        Physics.SyncTransforms();
+        yield return new WaitForFixedUpdate();
+
+        if (ccWasEnabled) cc.enabled = true;
+        Physics.SyncTransforms();
+
+        yield return new WaitForFixedUpdate();
+        for (int i = 0; i < disabledGravityProviders.Count; i++)
+        {
+            if (disabledGravityProviders[i] != null)
+                disabledGravityProviders[i].enabled = true;
+        }
+    }
+
+    private static bool TryFindWalkableFloorY(Vector3 rayOrigin, Transform ignoreRoot, out float floorY)
+    {
+        floorY = 0f;
+        RaycastHit[] hits = Physics.RaycastAll(rayOrigin, Vector3.down, 4.5f, ~0, QueryTriggerInteraction.Ignore);
+        if (hits == null || hits.Length == 0)
+            return false;
+
+        bool found = false;
+        float bestY = float.NegativeInfinity;
+
+        for (int i = 0; i < hits.Length; i++)
+        {
+            RaycastHit h = hits[i];
+            if (h.collider == null)
+                continue;
+            if (ignoreRoot != null && h.collider.transform.IsChildOf(ignoreRoot))
+                continue;
+            if (h.collider.name.IndexOf("PitLiquid", StringComparison.OrdinalIgnoreCase) >= 0)
+                continue;
+            if (h.normal.y < 0.5f)
+                continue;
+
+            if (h.point.y > bestY)
+            {
+                bestY = h.point.y;
+                found = true;
+            }
+        }
+
+        if (found)
+            floorY = bestY;
+        return found;
     }
 
     private static void SnapshotInitialCrates()
