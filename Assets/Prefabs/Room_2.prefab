@@ -352,7 +352,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 16
   m_IsActive: 1
 --- !u!4 &7561779669104933321
 Transform:
@@ -442,7 +442,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 16
   m_IsActive: 1
 --- !u!4 &6332915697349385215
 Transform:
@@ -1671,7 +1671,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 16
   m_IsActive: 1
 --- !u!4 &3595919089559474646
 Transform:
@@ -2052,7 +2052,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 16
   m_IsActive: 1
 --- !u!4 &5035203316273684760
 Transform:
@@ -2218,7 +2218,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 2147483647
+  m_StaticEditorFlags: 2147483645
   m_IsActive: 1
 --- !u!4 &6043688932958534719
 Transform:
@@ -2456,7 +2456,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 16
   m_IsActive: 1
 --- !u!4 &2232644662784954530
 Transform:
@@ -2815,7 +2815,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 16
   m_IsActive: 1
 --- !u!4 &4431459018812159625
 Transform:
@@ -2974,7 +2974,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 2147483647
+  m_StaticEditorFlags: 2147483645
   m_IsActive: 1
 --- !u!4 &5911537942929563585
 Transform:
@@ -3911,7 +3911,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 16
   m_IsActive: 1
 --- !u!4 &7210657944027818246
 Transform:
@@ -4694,7 +4694,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 16
   m_IsActive: 1
 --- !u!4 &3231351264202823315
 Transform:
@@ -4984,7 +4984,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 16
   m_IsActive: 1
 --- !u!4 &8239312375806972429
 Transform:
@@ -5569,6 +5569,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Modern_Railing (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 8164078558771037576, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 16
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5679,6 +5683,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
       propertyPath: m_Name
       value: Modern_Railing (11)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8164078558771037576, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5791,6 +5799,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Modern_Railing
       objectReference: {fileID: 0}
+    - target: {fileID: 8164078558771037576, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 16
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5901,6 +5913,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
       propertyPath: m_Name
       value: Modern_Railing (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8164078558771037576, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6186,6 +6202,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
       propertyPath: m_Name
       value: Modern_Railing (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8164078558771037576, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6696,6 +6716,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Modern_Railing (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 8164078558771037576, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 16
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6806,6 +6830,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
       propertyPath: m_Name
       value: Modern_Railing (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8164078558771037576, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7108,6 +7136,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Modern_Railing (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 8164078558771037576, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 16
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7329,7 +7361,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 98c7081a3047d7b4a82415411cbfd69e, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 2147483647
+      value: 2147483645
       objectReference: {fileID: 0}
     - target: {fileID: 1151388028547126963, guid: 98c7081a3047d7b4a82415411cbfd69e, type: 3}
       propertyPath: m_LocalPosition.z
@@ -7495,6 +7527,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Modern_Railing (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 8164078558771037576, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 16
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7610,6 +7646,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -1.5661
       objectReference: {fileID: 0}
+    - target: {fileID: 8164078558771037576, guid: a8bf44ab2ecfa3b4cb6c42361fde75cf, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 16
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7691,6 +7731,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
       propertyPath: m_Name
       value: Modern_Railing (9)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8164078558771037576, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7802,6 +7846,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
       propertyPath: m_Name
       value: Modern_Railing (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8164078558771037576, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7979,6 +8027,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
       propertyPath: m_Name
       value: Modern_Railing (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8164078558771037576, guid: 44e01177ddefe6546863bd811dd9bc24, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
