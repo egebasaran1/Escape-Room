@@ -28,6 +28,10 @@ public class SlidingExitDoor : MonoBehaviour
     [SerializeField] private AudioClip openClip;
     [SerializeField, Range(0f, 1f)] private float openVolume = 0.85f;
 
+    [Header("Optimizasyon (İsteğe Bağlı)")]
+    [Tooltip("Kapı kapalıyken oyun sonu odasını gizleyen OcclusionPortal (kapı açılmaya başlarken otomatik açılır).")]
+    [SerializeField] private OcclusionPortal occlusionPortal;
+
     private Vector3 _leftClosedLocalPos;
     private Vector3 _rightClosedLocalPos;
     private bool _isOpening;
@@ -49,6 +53,12 @@ public class SlidingExitDoor : MonoBehaviour
             _audioSource.playOnAwake = false;
             _audioSource.spatialBlend = 1f;
         }
+
+        if (occlusionPortal == null)
+            occlusionPortal = GetComponentInChildren<OcclusionPortal>(true);
+
+        if (occlusionPortal != null)
+            occlusionPortal.open = false;
     }
 
     private void Start()
@@ -84,6 +94,9 @@ public class SlidingExitDoor : MonoBehaviour
             return;
 
         _isOpening = true;
+        if (occlusionPortal != null)
+            occlusionPortal.open = true;
+
         SetStatusLed(true);
 
         if (openClip != null && _audioSource != null)

@@ -25,6 +25,12 @@ public class SlidingDoorController : MonoBehaviour
     [Header("Ses (Opsiyonel)")]
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip openClip;
+    [Tooltip("Boş bırakılırsa kapanırken openClip çalar.")]
+    [SerializeField] private AudioClip closeClip;
+
+    [Header("Optimizasyon (Opsiyonel)")]
+    [Tooltip("Kapı kapalıyken karşı odayı gizleyen OcclusionPortal (kapı açılmaya başlarken otomatik açılır).")]
+    [SerializeField] private OcclusionPortal occlusionPortal;
 
     [Header("Olaylar")]
     public UnityEvent onOpenStarted;
@@ -54,6 +60,9 @@ public class SlidingDoorController : MonoBehaviour
 
         if (disableUntilOpened)
             SetLinkedComponentsEnabled(false);
+
+        if (occlusionPortal != null)
+            occlusionPortal.open = false;
     }
 
     /// <summary>
@@ -66,6 +75,9 @@ public class SlidingDoorController : MonoBehaviour
             return;
 
         _isOpen = true;
+        if (occlusionPortal != null)
+            occlusionPortal.open = true;
+
         PlaySound(openClip);
         onOpenStarted?.Invoke();
 
@@ -82,11 +94,40 @@ public class SlidingDoorController : MonoBehaviour
             return;
 
         _isOpen = false;
+        PlaySound(closeClip != null ? closeClip : openClip);
 
         if (disableUntilOpened)
             SetLinkedComponentsEnabled(false);
 
         StartMove(_closedLocalPosition, enableAfterMove: false);
+    }
+
+    /// <summary>
+    /// Kapıyı animasyonsuz olarak anında kapalı konuma indirir ve OcclusionPortal'ı kapatır.
+    /// </summary>
+    [ContextMenu("Test: Kapıyı Anında Kapat")]
+    public void CloseDoorImmediate()
+    {
+        if (!_isOpen)
+            return;
+
+        _isOpen = false;
+
+        if (_moveRoutine != null)
+        {
+            StopCoroutine(_moveRoutine);
+            _moveRoutine = null;
+        }
+
+        transform.localPosition = _closedLocalPosition;
+
+        if (disableUntilOpened)
+            SetLinkedComponentsEnabled(false);
+
+        if (occlusionPortal != null)
+            occlusionPortal.open = false;
+
+        PlaySound(closeClip != null ? closeClip : openClip);
     }
 
     public void ToggleDoor()
@@ -134,6 +175,10 @@ public class SlidingDoorController : MonoBehaviour
         {
             SetLinkedComponentsEnabled(true);
             onOpenCompleted?.Invoke();
+        }
+        else if (occlusionPortal != null)
+        {
+            occlusionPortal.open = false;
         }
     }
 
