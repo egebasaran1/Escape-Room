@@ -12,6 +12,13 @@ public class Room2BasketChallenge : MonoBehaviour
     [Header("Test / Hızlı Geçiş (Easter Egg)")]
     [Tooltip("Açıkken klavyeden B tuşuna her basışta 1 basket sayılır (hızlı test ve sunum için).")]
     [SerializeField] private bool enableSkipShortcut = true;
+    [Tooltip("Açıkken B kısayolu yalnızca oyuncu (Camera.main) Oda 2 sınırları içindeyken çalışır.")]
+    [SerializeField] private bool requirePlayerInsideForShortcut = true;
+    [Tooltip("Room_2 yerel uzayında oyuncunun oda içinde sayılacağı alan (koridor + kuyu + üst oda).")]
+    [SerializeField] private Bounds roomLocalBounds = new Bounds(
+        new Vector3(-3.15f, 4.85f, 11.625f),
+        new Vector3(13.9f, 10.1f, 30.95f)
+    );
 
     [Header("Raylı Pota Ayarları")]
     [SerializeField] private Transform hoopTransform;
@@ -93,7 +100,8 @@ public class Room2BasketChallenge : MonoBehaviour
     {
         if (enableSkipShortcut && Keyboard.current != null && Keyboard.current.bKey.wasPressedThisFrame)
         {
-            OnBasketScored();
+            if (!requirePlayerInsideForShortcut || IsPlayerInsideRoom())
+                OnBasketScored();
         }
 
         // Pota ray üzerinde hedef konuma yumuşakça kayar.
@@ -194,6 +202,26 @@ public class Room2BasketChallenge : MonoBehaviour
 
             onChallengeCompleted?.Invoke();
         }
+    }
+
+    private bool IsPlayerInsideRoom()
+    {
+        Camera cam = Camera.main;
+        if (cam == null)
+            return false;
+
+        Vector3 localPos = transform.InverseTransformPoint(cam.transform.position);
+        return roomLocalBounds.Contains(localPos);
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        if (!requirePlayerInsideForShortcut)
+            return;
+
+        Gizmos.matrix = transform.localToWorldMatrix;
+        Gizmos.color = new Color(0.2f, 0.9f, 0.35f, 0.35f);
+        Gizmos.DrawWireCube(roomLocalBounds.center, roomLocalBounds.size);
     }
 
     private void UpdateLeds()
