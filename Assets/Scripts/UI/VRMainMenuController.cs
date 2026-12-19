@@ -219,21 +219,23 @@ public class VRMainMenuController : MonoBehaviour
         if (howToControlsHeaderText != null) howToControlsHeaderText.text = en ? "VR CONTROLS" : "VR KONTROLLERİ";
         if (howToGoalHeaderText != null) howToGoalHeaderText.text = en ? "ESCAPE PROTOCOL" : "KAÇIŞ REHBERİ";
 
-        string[] badgesTr = { "SOL", "SAĞ", "GRIP", "TRIG", "MENU" };
-        string[] badgesEn = { "L-JOY", "R-JOY", "GRIP", "TRIG", "MENU" };
+        string[] badgesTr = { "SOL", "SAĞ", "SAĞ ↑", "GRIP", "TRIG", "MENU" };
+        string[] badgesEn = { "L-JOY", "R-JOY", "R-JOY ↑", "GRIP", "TRIG", "MENU" };
         string[] descsTr =
         {
             "<b>Yürüme</b>\nOdada serbestçe hareket et",
-            "<b>Bakış / Dönüş</b>\nEtrafına dön (Ayarlardan değişir)",
-            "<b>Tut & Fırlat</b>\nAnahtar, top ve eşyaları al",
+            "<b>Bakış / Dönüş</b>\nSağa-sola iterek etrafına dön",
+            "<b>Işınlanma</b>\nİleri itip nişan al, bırakınca ışınlan",
+            "<b>Tut, Fırlat & Tırman</b>\nEşyaları al ve basamaklara tırman",
             "<b>Etkileşim</b>\nMenülere ve düğmelere tıkla",
             "<b>Duraklatma Menüsü</b>\nSol Menü tuşu ile açıp kapat"
         };
         string[] descsEn =
         {
             "<b>Movement</b>\nWalk freely around the room",
-            "<b>Turn View</b>\nRotate camera (Snap / Smooth)",
-            "<b>Grab & Throw</b>\nPick up keys, ball & items",
+            "<b>Turn View</b>\nPush left/right to rotate",
+            "<b>Teleport</b>\nPush forward to aim, release to teleport",
+            "<b>Grab, Throw & Climb</b>\nPick up items and climb rungs",
             "<b>Interact</b>\nClick menus & press buttons",
             "<b>Pause Menu</b>\nPress Left Menu button to toggle"
         };
