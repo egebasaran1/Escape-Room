@@ -34,6 +34,11 @@ public class VRMainMenuController : MonoBehaviour
     [Header("Nasıl Oynanır Metinleri (TR/EN)")]
     [SerializeField] private TMP_Text howToTitleText;
     [SerializeField] private TMP_Text howToBodyText;
+    [SerializeField] private TMP_Text howToControlsHeaderText;
+    [SerializeField] private TMP_Text howToGoalHeaderText;
+    [SerializeField] private TMP_Text[] controlBadgeTexts;
+    [SerializeField] private TMP_Text[] controlDescTexts;
+    [SerializeField] private TMP_Text[] goalStepTexts;
     [SerializeField] private TMP_Text howToBackBtnText;
 
     [Header("Ayarlar Paneli Referansları (TR/EN)")]
@@ -197,22 +202,61 @@ public class VRMainMenuController : MonoBehaviour
         if (settingsBtnText != null) settingsBtnText.text = en ? "SETTINGS" : "AYARLAR";
         if (quitBtnText != null) quitBtnText.text = en ? "QUIT" : "ÇIKIŞ";
 
-        // Nasıl Oynanır Paneli
-        if (howToTitleText != null) howToTitleText.text = en ? "VR CONTROLS" : "VR KONTROLLERİ";
-        if (howToBodyText != null)
+        // Nasıl Oynanır Paneli (2 Sütunlu Görsel Kartlar)
+        if (howToTitleText != null) howToTitleText.text = en ? "HOW TO PLAY" : "NASIL OYNANIR";
+        if (howToControlsHeaderText != null) howToControlsHeaderText.text = en ? "VR CONTROLS" : "VR KONTROLLERİ";
+        if (howToGoalHeaderText != null) howToGoalHeaderText.text = en ? "ESCAPE PROTOCOL" : "KAÇIŞ REHBERİ";
+
+        string[] badgesTr = { "SOL", "SAĞ", "GRIP", "TRIG" };
+        string[] badgesEn = { "L-JOY", "R-JOY", "GRIP", "TRIG" };
+        string[] descsTr =
         {
-            howToBodyText.text = en
-                ? "•  <b>Left Joystick:</b>  Walk around the room\n" +
-                  "•  <b>Right Joystick:</b>  Turn your view\n" +
-                  "•  <b>Grip (Side Button):</b>  Grab, hold & throw objects\n" +
-                  "•  <b>Trigger:</b>  Click menus & interact with switches\n" +
-                  "•  <b>Tip:</b>  Inspect locks, keys, and notes closely!"
-                : "•  <b>Sol Joystick:</b>  Odada yürüme\n" +
-                  "•  <b>Sağ Joystick:</b>  Etrafa dönme\n" +
-                  "•  <b>Grip (Yan Tuş):</b>  Objeleri tutma ve fırlatma\n" +
-                  "•  <b>Trigger (Tetik):</b>  Menü tıklama ve etkileşim\n" +
-                  "•  <b>İpucu:</b>  Kilitleri, anahtarları ve notları dikkatle incele!";
+            "<b>Yürüme</b>\nOdada serbestçe hareket et",
+            "<b>Bakış / Dönüş</b>\nEtrafına dön (Ayarlardan değişir)",
+            "<b>Tut & Fırlat</b>\nAnahtar, top ve eşyaları al",
+            "<b>Etkileşim</b>\nMenülere ve düğmelere tıkla"
+        };
+        string[] descsEn =
+        {
+            "<b>Movement</b>\nWalk freely around the room",
+            "<b>Turn View</b>\nRotate camera (Snap / Smooth)",
+            "<b>Grab & Throw</b>\nPick up keys, ball & items",
+            "<b>Interact</b>\nClick menus & press buttons"
+        };
+        string[] goalsTr =
+        {
+            "<b>Çevreyi İncele</b>\nOdadaki gizli anahtarları, kilitleri ve ipucu notlarını bul.",
+            "<b>Bulmacaları Çöz</b>\nEşyaları tutup kullanarak kilitli kapıları ve mekanizmaları aç.",
+            "<b>Tesisten Kaç</b>\nTüm odaları sırayla geçip son çıkış kapısına ulaş!"
+        };
+        string[] goalsEn =
+        {
+            "<b>Inspect the Room</b>\nSearch for hidden keys, locks, and clue notes.",
+            "<b>Solve Puzzles</b>\nGrab and use objects to unlock doors and mechanisms.",
+            "<b>Escape the Facility</b>\nClear every chamber and reach the final exit!"
+        };
+
+        if (controlBadgeTexts != null)
+        {
+            string[] src = en ? badgesEn : badgesTr;
+            for (int i = 0; i < controlBadgeTexts.Length && i < src.Length; i++)
+                if (controlBadgeTexts[i] != null) controlBadgeTexts[i].text = src[i];
         }
+        if (controlDescTexts != null)
+        {
+            string[] src = en ? descsEn : descsTr;
+            for (int i = 0; i < controlDescTexts.Length && i < src.Length; i++)
+                if (controlDescTexts[i] != null) controlDescTexts[i].text = src[i];
+        }
+        if (goalStepTexts != null)
+        {
+            string[] src = en ? goalsEn : goalsTr;
+            for (int i = 0; i < goalStepTexts.Length && i < src.Length; i++)
+                if (goalStepTexts[i] != null) goalStepTexts[i].text = src[i];
+        }
+
+        if (howToBodyText != null)
+            howToBodyText.text = string.Empty;
         if (howToBackBtnText != null) howToBackBtnText.text = en ? "BACK" : "GERİ DÖN";
 
         // Ayarlar Paneli
