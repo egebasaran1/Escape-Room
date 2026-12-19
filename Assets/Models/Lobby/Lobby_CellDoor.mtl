@@ -1,5 +1,5 @@
 newmtl Door_Steel
-Kd 0.280 0.300 0.340
+Kd 0.300 0.330 0.370
 d 1.0
 
 newmtl Door_Frame
@@ -7,10 +7,6 @@ Kd 0.160 0.180 0.210
 d 1.0
 
 newmtl Door_Stainless
-Kd 0.680 0.710 0.750
-d 1.0
-
-newmtl Door_LockLED
-Kd 0.950 0.120 0.120
+Kd 0.720 0.750 0.790
 d 1.0
 
