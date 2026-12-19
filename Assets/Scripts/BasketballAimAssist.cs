@@ -22,8 +22,8 @@ public class BasketballAimAssist : MonoBehaviour
     [Tooltip("Top sadece elden bırakılırsa (düşürülürse) yardım devreye girmesin diye minimum atış hızı.")]
     [SerializeField] private float minThrowSpeed = 2.0f;
 
-    [Tooltip("Hedef noktanın çember merkezine göre dikey ofseti (hafif üstten girmesi için).")]
-    [SerializeField] private float targetHeightOffset = 0.25f;
+    [Tooltip("Hedef noktanın ScoreTrigger merkezine göre dikey ofseti (çember üst düzlemi ~+0.30m yukarıda).")]
+    [SerializeField] private float targetHeightOffset = 0.30f;
 
     [Tooltip("Boş bırakılırsa sahnedeki HoopTrigger otomatik bulunur.")]
     [SerializeField] private Transform targetHoop;
@@ -100,14 +100,27 @@ public class BasketballAimAssist : MonoBehaviour
         if (angle > maxAssistAngle)
             return;
 
-        // İdeal parabolik basket hızını fizik formülüyle hesapla.
+        // Tavanı aşmadan (max peakY = targetPos.y + 1.95m) mümkün olan en dik iniş açılı
+        // parabolik basket hızını hesapla (1., 2. ve 3. aşamada çember merkezine temiz düşüş).
         float horizontalDist = toTargetFlat.magnitude;
-        float flightTime = Mathf.Clamp(horizontalDist / 4.8f, 0.55f, 1.35f);
-        Vector3 gravity = Physics.gravity;
+        float g = Mathf.Abs(Physics.gravity.y);
+        if (g < 0.01f) g = 9.81f;
+
+        float minPeakY = Mathf.Max(startPos.y, targetPos.y) + 0.50f;
+        float maxPeakY = Mathf.Max(minPeakY, targetPos.y + 2.02f);
+        float peakY = Mathf.Clamp(targetPos.y + 0.90f + horizontalDist * 0.17f, minPeakY, maxPeakY);
+
+        float tUp = Mathf.Sqrt(2f * (peakY - startPos.y) / g);
+        float tDown = Mathf.Sqrt(2f * (peakY - targetPos.y) / g);
+        float flightTime = Mathf.Max(0.25f, tUp + tDown);
+
+        // PhysX semi-implicit Euler entegrasyonu her sabit adımda (0.5 * g * dt) kadar
+        // dikey kayıp oluşturur; bunu telafi etmezsek uzak mesafede top ön çembere çarpar.
+        float eulerCompY = 0.5f * g * Time.fixedDeltaTime;
 
         Vector3 idealVel = new Vector3(
             (targetPos.x - startPos.x) / flightTime,
-            (targetPos.y - startPos.y - 0.5f * gravity.y * flightTime * flightTime) / flightTime,
+            Mathf.Sqrt(2f * g * (peakY - startPos.y)) + eulerCompY,
             (targetPos.z - startPos.z) / flightTime
         );
 
