@@ -94,7 +94,7 @@ public class CabinetMeshBuilder : MonoBehaviour
         if (ballCradleFilter != null)
         {
             if (_ballCradleMesh == null)
-                _ballCradleMesh = BuildRingCradleMesh("Cabinet_BallCradle_Mesh", 0.056f, 0.074f, 0.016f, 32);
+                _ballCradleMesh = BuildRingCradleMesh("Cabinet_BallCradle_Mesh", 0.088f, 0.112f, 0.032f, 32);
             if (ballCradleFilter.sharedMesh != _ballCradleMesh)
                 ballCradleFilter.sharedMesh = _ballCradleMesh;
         }
