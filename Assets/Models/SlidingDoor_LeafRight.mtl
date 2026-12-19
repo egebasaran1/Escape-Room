@@ -1,0 +1,12 @@
+newmtl Door_DarkMetal
+Kd 0.200 0.220 0.260
+d 1.0
+
+newmtl Door_Steel
+Kd 0.720 0.740 0.780
+d 1.0
+
+newmtl Door_Glass
+Kd 0.700 0.850 0.950
+d 1.0
+

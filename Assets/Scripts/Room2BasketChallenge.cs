@@ -33,6 +33,7 @@ public class Room2BasketChallenge : MonoBehaviour
     [Tooltip("Köprü mesh'inin Scale=1 iken Z uzunluğu (Modern_Bridge için 6m).")]
     [SerializeField] private float bridgeBaseLength = 6.0f;
     [SerializeField] private float bridgeMoveSpeed = 3.0f;
+    [SerializeField] private SlidingExitDoor slidingExitDoor;
     [SerializeField] private Transform exitDoorTransform;
     [SerializeField] private Transform exitDoorOpenTarget;
     [SerializeField] private float doorMoveSpeed = 2.5f;
@@ -58,6 +59,13 @@ public class Room2BasketChallenge : MonoBehaviour
 
     private void Start()
     {
+        if (slidingExitDoor == null || !slidingExitDoor.gameObject.scene.IsValid())
+        {
+            slidingExitDoor = GetComponentInChildren<SlidingExitDoor>(true);
+            if (slidingExitDoor == null)
+                slidingExitDoor = FindFirstObjectByType<SlidingExitDoor>();
+        }
+
         if (hoopTransform != null && hoopPositions != null && hoopPositions.Length > 0 && hoopPositions[0] != null)
         {
             hoopTransform.position = hoopPositions[0].position;
@@ -177,6 +185,9 @@ public class Room2BasketChallenge : MonoBehaviour
 
             if (safetyBarrier != null)
                 safetyBarrier.SetActive(false);
+
+            if (slidingExitDoor != null)
+                slidingExitDoor.OpenDoor();
 
             if (hoopTrigger != null)
                 hoopTrigger.TriggerFinalCelebration();
