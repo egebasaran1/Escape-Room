@@ -1,0 +1,8 @@
+newmtl Toilet_Porcelain
+Kd 0.900 0.920 0.930
+d 1.0
+
+newmtl Toilet_Chrome
+Kd 0.780 0.810 0.850
+d 1.0
+

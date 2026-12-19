@@ -1,0 +1,12 @@
+newmtl Bed_Steel
+Kd 0.550 0.580 0.620
+d 1.0
+
+newmtl Bed_Mattress
+Kd 0.880 0.900 0.920
+d 1.0
+
+newmtl Bed_Blanket
+Kd 0.200 0.280 0.380
+d 1.0
+

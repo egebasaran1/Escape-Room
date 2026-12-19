@@ -1,0 +1,12 @@
+newmtl Light_Metal
+Kd 0.180 0.200 0.230
+d 1.0
+
+newmtl Light_Cage
+Kd 0.450 0.480 0.520
+d 1.0
+
+newmtl Light_BulbGlow
+Kd 1.000 0.980 0.920
+d 1.0
+
