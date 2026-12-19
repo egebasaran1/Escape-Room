@@ -1,5 +1,5 @@
 newmtl Bed_Steel
-Kd 0.550 0.580 0.620
+Kd 0.580 0.610 0.650
 d 1.0
 
 newmtl Bed_Mattress
