@@ -3040,6 +3040,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room2BasketChallenge
   enableSkipShortcut: 1
+  requirePlayerInsideForShortcut: 1
+  roomLocalBounds:
+    m_Center: {x: -3.15, y: 4.85, z: 11.625}
+    m_Extent: {x: 6.95, y: 5.05, z: 15.475}
   hoopTransform: {fileID: 8863666296981597552}
   hoopPositions:
   - {fileID: 1413324170609078320}
