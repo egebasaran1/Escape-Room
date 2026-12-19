@@ -1,0 +1,16 @@
+newmtl Door_Steel
+Kd 0.260 0.300 0.350
+d 1.0
+
+newmtl Door_Frame
+Kd 0.140 0.160 0.190
+d 1.0
+
+newmtl Door_Stainless
+Kd 0.720 0.760 0.800
+d 1.0
+
+newmtl Door_DarkGlass
+Kd 0.080 0.140 0.180
+d 1.0
+
