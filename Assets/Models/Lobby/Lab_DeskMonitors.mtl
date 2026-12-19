@@ -1,12 +1,20 @@
 newmtl Desk_Dark
-Kd 0.140 0.160 0.190
+Kd 0.130 0.150 0.180
 d 1.0
 
 newmtl Desk_Steel
-Kd 0.450 0.490 0.540
+Kd 0.550 0.590 0.650
 d 1.0
 
 newmtl Desk_Screen
 Kd 0.180 0.850 0.950
+d 1.0
+
+newmtl Desk_Paper
+Kd 0.930 0.930 0.900
+d 1.0
+
+newmtl Desk_Mousepad
+Kd 0.140 0.340 0.440
 d 1.0
 

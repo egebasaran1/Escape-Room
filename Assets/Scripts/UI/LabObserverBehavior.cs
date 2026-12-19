@@ -1,53 +1,50 @@
 using UnityEngine;
 
 /// <summary>
-/// Gözlem camının arkasındaki laboratuvar doktorlarına hafif nefes alma hareketi
-/// ve oyuncunun VR kamerasını kafa ile yumuşakça takip etme davranışı ekler.
+/// Gözlem camının arkasındaki laboratuvar doktorunun kafasını (Mixamo mixamorig:Head veya özel kafa objesi)
+/// yumuşakça VR oyuncusunun kamerasına çevirir.
+/// LateUpdate kullandığı için Mixamo oturma/bekleme animasyonlarıyla sorunsuz birlikte çalışır.
 /// </summary>
 public class LabObserverBehavior : MonoBehaviour
 {
-    [Header("Takip Ayarları")]
-    [Tooltip("Dönecek kafa Transform'u (Lab_Doctor_Head). Boşsa otomatik bulunur.")]
+    [Header("Kafa Takip Ayarları")]
+    [Tooltip("Dönecek kafa kemiği (ör. mixamorig:Head). Boş bırakılırsa hiyerarşide otomatik bulunur.")]
     [SerializeField] private Transform headTransform;
-    [SerializeField] private float headTurnSpeed = 3.0f;
+    [SerializeField] private float headTurnSpeed = 4.0f;
     [SerializeField] private float maxYawAngle = 55f;
     [SerializeField] private float maxPitchAngle = 22f;
+    [SerializeField, Range(0f, 1f)] private float lookWeight = 0.85f;
 
-    [Header("Doğal Bekleme (Nefes) Hareketi")]
+    [Header("Statik Modeller İçin Opsiyonel Nefes Hareketi")]
+    [Tooltip("Mixamo animasyonlu karakterlerde kapalı (false) bırakın; animasyon kendi nefes alır.")]
+    [SerializeField] private bool enableBreathingBob = false;
     [SerializeField] private float breathSpeed = 1.4f;
     [SerializeField] private float breathAmount = 0.008f;
-    [Tooltip("Doktorların senkronize değil doğal hareket etmesi için rastgele başlangıç fazı.")]
-    [SerializeField] private float phaseOffset = 0f;
 
     private Transform _targetCamera;
     private Vector3 _initialLocalPos;
-    private Quaternion _initialHeadLocalRot;
+    private float _phaseOffset;
+    private float _currentYaw;
+    private float _currentPitch;
 
     private void Start()
     {
         _initialLocalPos = transform.localPosition;
+        _phaseOffset = Random.Range(0f, Mathf.PI * 2f);
 
         if (headTransform == null)
-        {
-            Transform found = transform.Find("Lab_Doctor_Head");
-            if (found != null)
-                headTransform = found;
-        }
-
-        if (headTransform != null)
-            _initialHeadLocalRot = headTransform.localRotation;
-
-        if (Mathf.Approximately(phaseOffset, 0f))
-            phaseOffset = Random.Range(0f, Mathf.PI * 2f);
+            headTransform = FindHeadBoneRecursive(transform);
     }
 
-    private void Update()
+    private void LateUpdate()
     {
-        // Hafif nefes alma / gövde salınımı
-        float breath = Mathf.Sin(Time.time * breathSpeed + phaseOffset) * breathAmount;
-        transform.localPosition = _initialLocalPos + Vector3.up * breath;
+        if (enableBreathingBob)
+        {
+            float breath = Mathf.Sin(Time.time * breathSpeed + _phaseOffset) * breathAmount;
+            transform.localPosition = _initialLocalPos + Vector3.up * breath;
+        }
 
-        if (headTransform == null)
+        if (headTransform == null || lookWeight <= 0.001f)
             return;
 
         if (_targetCamera == null && Camera.main != null)
@@ -57,23 +54,40 @@ public class LabObserverBehavior : MonoBehaviour
             return;
 
         Vector3 toTarget = _targetCamera.position - headTransform.position;
-        if (toTarget.sqrMagnitude < 0.01f)
+        if (toTarget.sqrMagnitude < 0.04f)
             return;
 
-        // Hedef yönü doktor gövdesinin yerel eksenine çevirip doğal boyun açılarıyla sınırla
+        // Hedef yönü doktor gövdesinin yerel koordinatlarına çevir
         Vector3 localDir = transform.InverseTransformDirection(toTarget.normalized);
-        float yaw = Mathf.Atan2(localDir.x, localDir.z) * Mathf.Rad2Deg;
+        float targetYaw = Mathf.Atan2(localDir.x, localDir.z) * Mathf.Rad2Deg;
         float horizontalDist = Mathf.Sqrt(localDir.x * localDir.x + localDir.z * localDir.z);
-        float pitch = -Mathf.Atan2(localDir.y, horizontalDist) * Mathf.Rad2Deg;
+        float targetPitch = -Mathf.Atan2(localDir.y, horizontalDist) * Mathf.Rad2Deg;
 
-        yaw = Mathf.Clamp(yaw, -maxYawAngle, maxYawAngle);
-        pitch = Mathf.Clamp(pitch, -maxPitchAngle, maxPitchAngle);
+        targetYaw = Mathf.Clamp(targetYaw, -maxYawAngle, maxYawAngle) * lookWeight;
+        targetPitch = Mathf.Clamp(targetPitch, -maxPitchAngle, maxPitchAngle) * lookWeight;
 
-        Quaternion targetLocalRot = _initialHeadLocalRot * Quaternion.Euler(pitch, yaw, 0f);
-        headTransform.localRotation = Quaternion.Slerp(
-            headTransform.localRotation,
-            targetLocalRot,
-            Time.deltaTime * headTurnSpeed
-        );
+        float t = Mathf.Clamp01(Time.deltaTime * headTurnSpeed);
+        _currentYaw = Mathf.Lerp(_currentYaw, targetYaw, t);
+        _currentPitch = Mathf.Lerp(_currentPitch, targetPitch, t);
+
+        // Karakterin kendi up ve right eksenleri etrafında döndürerek Mixamo kemik eksenlerinden bağımsız çalış
+        Quaternion yawRot = Quaternion.AngleAxis(_currentYaw, transform.up);
+        Quaternion pitchRot = Quaternion.AngleAxis(_currentPitch, transform.right);
+        headTransform.rotation = yawRot * pitchRot * headTransform.rotation;
+    }
+
+    private static Transform FindHeadBoneRecursive(Transform parent)
+    {
+        foreach (Transform child in parent)
+        {
+            string n = child.name;
+            if (n.Equals("mixamorig:Head") || n.Equals("Head") || n.Equals("Lab_Doctor_Head") || n.EndsWith(":Head"))
+                return child;
+
+            Transform nested = FindHeadBoneRecursive(child);
+            if (nested != null)
+                return nested;
+        }
+        return null;
     }
 }
