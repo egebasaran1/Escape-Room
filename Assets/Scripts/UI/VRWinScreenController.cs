@@ -1,10 +1,14 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
+using UnityEngine.XR.Interaction.Toolkit.UI;
 
 /// <summary>
-/// Kaçış tamamlandığında açılan World Space VR Zafer Ekranı.
-/// "Tebrikler, Kaçışı Tamamladınız!", toplam süre, "Tekrar Oyna" ve "Ana Menü" butonlarını yönetir.
+/// Final çıkış koridorundaki yarı saydam World Space VR Oyun Sonu (Zafer) Menüsü.
+/// - Oyuncu koridora girdiğinde süreyi otomatik dondurur, kesin tamamlama süresini gösterir ve eski kaydı temizler.
+/// - Canlı TR/EN dil desteği sunar (VRGameSettings ile senkronize).
+/// - Tekrar Oyna, Ana Menü ve Çıkış butonlarını ekran kararma (fade) efektiyle yönetir.
 /// </summary>
 public class VRWinScreenController : MonoBehaviour
 {
@@ -12,70 +16,165 @@ public class VRWinScreenController : MonoBehaviour
     [SerializeField] private string mainMenuSceneName = "MainMenu";
     [SerializeField] private float fadeDuration = 1.0f;
 
-    [Header("UI Metinleri")]
-    [SerializeField] private TMP_Text elapsedTimeText;
+    [Header("Otomatik Tamamlama Algılama")]
+    [Tooltip("Oyuncu bu mesafenin içine girdiğinde (koridora adım attığında) oyun tamamlanmış sayılır ve süre sabitlenir.")]
+    [SerializeField] private float completionDetectDistance = 7.5f;
 
-    [Header("Oyuncu Önüne Konumlandırma")]
-    [Tooltip("Açıldığında oyuncunun VR kamerasının önünde belirsin mi?")]
-    [SerializeField] private bool placeInFrontOfPlayerOnShow = true;
-    [SerializeField] private float distanceInFront = 2.0f;
-    [SerializeField] private float verticalOffset = -0.05f;
+    [Header("UI Metinleri (TR/EN)")]
+    [SerializeField] private TMP_Text badgeText;
+    [SerializeField] private TMP_Text titleText;
+    [SerializeField] private TMP_Text subtitleText;
+    [SerializeField] private TMP_Text elapsedTimeText;
+    [SerializeField] private TMP_Text playAgainBtnText;
+    [SerializeField] private TMP_Text mainMenuBtnText;
+    [SerializeField] private TMP_Text quitBtnText;
+
+    private bool _hasCompleted;
+    private bool _isTransitioning;
+    private float _finalElapsedSeconds;
+
+    private void Awake()
+    {
+        EnsureEventSystemExists();
+    }
 
     private void OnEnable()
     {
-        UpdateElapsedTime();
+        VRGameSettings.OnSettingsChanged += RefreshUI;
+        RefreshUI();
+    }
 
-        if (placeInFrontOfPlayerOnShow && Camera.main != null)
+    private void OnDisable()
+    {
+        VRGameSettings.OnSettingsChanged -= RefreshUI;
+    }
+
+    private void Update()
+    {
+        if (_hasCompleted)
+            return;
+
+        Camera cam = Camera.main;
+        if (cam == null)
+            return;
+
+        // Oyuncu panelin ön tarafında ve koridor mesafesi içindeyse kaçışı tamamla
+        Vector3 toPlayer = cam.transform.position - transform.position;
+        float dist = toPlayer.magnitude;
+        float frontDot = Vector3.Dot(-transform.forward, toPlayer.normalized);
+
+        if (dist <= completionDetectDistance && frontDot > 0.15f)
         {
-            Transform cam = Camera.main.transform;
-            Vector3 flatForward = Vector3.ProjectOnPlane(cam.forward, Vector3.up).normalized;
-            if (flatForward.sqrMagnitude < 0.01f)
-                flatForward = cam.forward;
-
-            transform.position = cam.position + flatForward * distanceInFront + Vector3.up * verticalOffset;
-            transform.rotation = Quaternion.LookRotation(flatForward, Vector3.up);
+            MarkEscapeCompleted();
         }
     }
 
     /// <summary>
-    /// Herhangi bir tetikleyiciden (kapı, pota, final alanı) çağrılabilir.
+    /// Kaçış tamamlandığında süreyi sabitler ve mevcut oyun kaydını temizler.
     /// </summary>
+    public void MarkEscapeCompleted()
+    {
+        if (_hasCompleted)
+            return;
+
+        _hasCompleted = true;
+        _finalElapsedSeconds = VRGameSaveManager.CurrentElapsedSeconds;
+        VRGameSaveManager.SetTimerPaused(true);
+        VRGameSaveManager.ClearSave();
+        RefreshUI();
+        Debug.Log($"[VRWinScreenController] Kaçış tamamlandı! Süre: {_finalElapsedSeconds:F1}s");
+    }
+
     public void ShowWinScreen()
     {
         gameObject.SetActive(true);
+        MarkEscapeCompleted();
     }
 
     public void OnPlayAgainClicked()
     {
-        string activeScene = SceneManager.GetActiveScene().name;
-        LoadSceneWithFade(activeScene);
+        if (_isTransitioning)
+            return;
+
+        _isTransitioning = true;
+        VRGameSaveManager.StartNewGame();
+        LoadSceneWithFade(SceneManager.GetActiveScene().name);
     }
 
     public void OnMainMenuClicked()
     {
+        if (_isTransitioning)
+            return;
+
+        _isTransitioning = true;
+        VRGameSaveManager.ClearSave();
+        VRGameSaveManager.SetTimerPaused(false);
         LoadSceneWithFade(mainMenuSceneName);
+    }
+
+    public void OnQuitClicked()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
+    public void RefreshUI()
+    {
+        bool en = VRGameSettings.IsEnglish;
+
+        if (badgeText != null)
+            badgeText.text = en ? "ESCAPE COMPLETE" : "KAÇIŞ TAMAMLANDI";
+
+        if (titleText != null)
+            titleText.text = en ? "CONGRATULATIONS!" : "TEBRİKLER!";
+
+        if (subtitleText != null)
+            subtitleText.text = en
+                ? "You have successfully escaped the facility."
+                : "Tesisten başarıyla kaçtınız.";
+
+        float shownTime = _hasCompleted ? _finalElapsedSeconds : VRGameSaveManager.CurrentElapsedSeconds;
+        int minutes = Mathf.FloorToInt(shownTime / 60f);
+        int seconds = Mathf.FloorToInt(shownTime % 60f);
+
+        if (elapsedTimeText != null)
+        {
+            elapsedTimeText.text = en
+                ? $"COMPLETION TIME  •  {minutes:00}:{seconds:00}"
+                : $"TAMAMLAMA SÜRESİ  •  {minutes:00}:{seconds:00}";
+        }
+
+        if (playAgainBtnText != null)
+            playAgainBtnText.text = en ? "PLAY AGAIN" : "TEKRAR OYNA";
+
+        if (mainMenuBtnText != null)
+            mainMenuBtnText.text = en ? "MAIN MENU" : "ANA MENÜ";
+
+        if (quitBtnText != null)
+            quitBtnText.text = en ? "QUIT" : "ÇIKIŞ";
     }
 
     private void LoadSceneWithFade(string sceneName)
     {
         VRScreenFader fader = FindFirstObjectByType<VRScreenFader>();
-        if (fader != null)
-            fader.FadeAndLoadScene(sceneName, fadeDuration);
-        else
-            SceneManager.LoadScene(sceneName);
+        if (fader == null)
+        {
+            GameObject faderGo = new GameObject("VR_ScreenFader_Auto");
+            fader = faderGo.AddComponent<VRScreenFader>();
+        }
+        fader.FadeAndLoadScene(sceneName, fadeDuration);
     }
 
-    private void UpdateElapsedTime()
+    private void EnsureEventSystemExists()
     {
-        if (elapsedTimeText == null)
+        if (FindFirstObjectByType<EventSystem>() != null)
             return;
 
-        float elapsed = VRMainMenuController.GameStartTime >= 0f
-            ? Time.realtimeSinceStartup - VRMainMenuController.GameStartTime
-            : Time.timeSinceLevelLoad;
-
-        int minutes = Mathf.FloorToInt(elapsed / 60f);
-        int seconds = Mathf.FloorToInt(elapsed % 60f);
-        elapsedTimeText.text = $"Tamamlama Süresi: {minutes:00}:{seconds:00}";
+        GameObject esGo = new GameObject("EventSystem_AutoXR");
+        esGo.AddComponent<EventSystem>();
+        esGo.AddComponent<XRUIInputModule>();
     }
 }

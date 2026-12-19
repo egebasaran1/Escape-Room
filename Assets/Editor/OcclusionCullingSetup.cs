@@ -63,7 +63,11 @@ public static class OcclusionCullingSetup
         "Markers",
         "SpawnPad",
         "HoopPos_",
-        "Bridge_OpenTarget"
+        "Bridge_OpenTarget",
+        "EndGame_ExitGlassWall",
+        "ExteriorNightForest",
+        "WinScreen_UI",
+        "Room_InfoBoards"
     };
 
     // Static structural geometry names that act as solid opaque occluders (OccluderStatic | OccludeeStatic).

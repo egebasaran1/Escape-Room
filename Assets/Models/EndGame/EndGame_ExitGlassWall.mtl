@@ -1,0 +1,21 @@
+newmtl WallHeader
+Kd 0.8 0.8 0.8
+
+newmtl DoorFrame
+Kd 0.8 0.8 0.8
+
+newmtl DoorTrim
+Kd 0.8 0.8 0.8
+
+newmtl DoorPushBar
+Kd 0.8 0.8 0.8
+
+newmtl DoorPanel
+Kd 0.8 0.8 0.8
+
+newmtl DoorGlass
+Kd 0.8 0.8 0.8
+
+newmtl ExitSignFace
+Kd 0.8 0.8 0.8
+

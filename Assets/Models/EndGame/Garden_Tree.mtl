@@ -1,0 +1,12 @@
+newmtl TreeBark
+Kd 0.8 0.8 0.8
+
+newmtl TreeLeafDark
+Kd 0.8 0.8 0.8
+
+newmtl TreeLeafLight
+Kd 0.8 0.8 0.8
+
+newmtl TreeLeafTop
+Kd 0.8 0.8 0.8
+
