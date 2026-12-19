@@ -303,8 +303,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 322d8773e79f9854fbdec5508f46b513, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimulatorThrowHelper
-  throwSpeed: 3.2
-  upwardBoost: 4.2
+  throwSpeed: 5.5
+  upwardBoost: 5.2
   backspinSpeed: 6
 --- !u!82 &6997413809027785110
 AudioSource:
@@ -434,5 +434,5 @@ MonoBehaviour:
   assistStrength: 0.55
   maxAssistAngle: 30
   minThrowSpeed: 2
-  targetHeightOffset: 0.25
+  targetHeightOffset: 0.3
   targetHoop: {fileID: 0}
