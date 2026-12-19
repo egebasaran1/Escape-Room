@@ -46,6 +46,10 @@ public class HingedExitDoorController : MonoBehaviour
     [SerializeField] private AudioClip openClip;
     [SerializeField] private AudioClip closeLatchClip;
 
+    [Header("Optimizasyon (Opsiyonel)")]
+    [Tooltip("Kapı kapalıyken karşı odayı gizleyen OcclusionPortal (kapı aralanır aralanmaz açılır).")]
+    [SerializeField] private OcclusionPortal occlusionPortal;
+
     [Header("Olaylar")]
     public UnityEvent onDoorUnlocked;
     public UnityEvent onDoorOpened;
@@ -90,6 +94,11 @@ public class HingedExitDoorController : MonoBehaviour
 
         if (audioSource == null)
             audioSource = GetComponent<AudioSource>();
+
+        if (occlusionPortal == null)
+            occlusionPortal = GetComponentInChildren<OcclusionPortal>(true);
+
+        UpdateOcclusionPortal();
     }
 
     private void OnEnable()
@@ -235,6 +244,18 @@ public class HingedExitDoorController : MonoBehaviour
     {
         if (hingePivot != null)
             hingePivot.localRotation = _closedHingeLocalRot * Quaternion.Euler(0f, _currentDoorAngle, 0f);
+
+        UpdateOcclusionPortal();
+    }
+
+    private void UpdateOcclusionPortal()
+    {
+        if (occlusionPortal == null)
+            return;
+
+        bool shouldBeOpen = Mathf.Abs(_currentDoorAngle) > 0.5f;
+        if (occlusionPortal.open != shouldBeOpen)
+            occlusionPortal.open = shouldBeOpen;
     }
 
     private void ApplyHandleRotation(float angleDeg)
