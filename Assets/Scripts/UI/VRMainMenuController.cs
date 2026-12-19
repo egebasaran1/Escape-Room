@@ -98,6 +98,11 @@ public class VRMainMenuController : MonoBehaviour
         _isStarting = true;
         GameStartTime = Time.realtimeSinceStartup;
 
+        if (VRGameSaveManager.HasSave)
+            VRGameSaveManager.RequestLoadOnNextScene();
+        else
+            VRGameSaveManager.StartNewGame();
+
         if (mainPanel != null) mainPanel.SetActive(false);
         if (howToPlayPanel != null) howToPlayPanel.SetActive(false);
         if (settingsPanel != null) settingsPanel.SetActive(false);
@@ -197,7 +202,14 @@ public class VRMainMenuController : MonoBehaviour
             subtitleText.text = en
                 ? "Solve the puzzles in each locked chamber and escape the facility."
                 : "Kilitli odalardaki bulmacaları çöz ve tesisten kaç.";
-        if (startBtnText != null) startBtnText.text = en ? "START GAME" : "OYUNA BAŞLA";
+        bool hasSave = VRGameSaveManager.HasSave;
+        if (startBtnText != null)
+        {
+            if (hasSave)
+                startBtnText.text = en ? "CONTINUE" : "DEVAM ET";
+            else
+                startBtnText.text = en ? "START GAME" : "OYUNA BAŞLA";
+        }
         if (howToBtnText != null) howToBtnText.text = en ? "HOW TO PLAY" : "NASIL OYNANIR";
         if (settingsBtnText != null) settingsBtnText.text = en ? "SETTINGS" : "AYARLAR";
         if (quitBtnText != null) quitBtnText.text = en ? "QUIT" : "ÇIKIŞ";
