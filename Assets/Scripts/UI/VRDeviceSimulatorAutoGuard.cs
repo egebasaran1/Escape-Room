@@ -54,7 +54,12 @@ public class VRDeviceSimulatorAutoGuard : MonoBehaviour
 
     private static void EvaluateSimulatorState()
     {
-        if (!IsRealVRHeadsetActive())
+#if UNITY_ANDROID && !UNITY_EDITOR
+        bool forceDisable = true;
+#else
+        bool forceDisable = false;
+#endif
+        if (!forceDisable && !IsRealVRHeadsetActive())
             return;
 
         XRDeviceSimulator[] sims = FindObjectsByType<XRDeviceSimulator>(
@@ -66,7 +71,9 @@ public class VRDeviceSimulatorAutoGuard : MonoBehaviour
             if (sims[i] != null && sims[i].gameObject.activeSelf)
             {
                 sims[i].gameObject.SetActive(false);
-                Debug.Log($"[VRDeviceSimulatorAutoGuard] Gerçek VR başlığı algılandı ({XRSettings.loadedDeviceName}); XR Device Simulator otomatik kapatıldı.");
+                Debug.Log(forceDisable
+                    ? "[VRDeviceSimulatorAutoGuard] Standalone Android VR build algılandı; XR Device Simulator otomatik kapatıldı."
+                    : $"[VRDeviceSimulatorAutoGuard] Gerçek VR başlığı algılandı ({XRSettings.loadedDeviceName}); XR Device Simulator otomatik kapatıldı.");
             }
         }
     }

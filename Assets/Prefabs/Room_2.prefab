@@ -4130,6 +4130,7 @@ Transform:
   - {fileID: 2708447558302432403}
   - {fileID: 4685180652418029554}
   - {fileID: 7404667916649921737}
+  - {fileID: 6741980821578801527}
   m_Father: {fileID: 4885559082982428449}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5246936617059814824
@@ -8343,6 +8344,108 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2, y: 1.05, z: 0.12}
   m_Center: {x: 0, y: 0.52, z: 0}
+--- !u!1001 &651561446496442710
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1137708797683368448}
+    m_Modifications:
+    - target: {fileID: 2277951212706005216, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
+      propertyPath: m_Name
+      value: HiddenBasketButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 4972474907422014304, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a4eb02f87db015a48b62a8ee388e22e3, type: 2}
+    - target: {fileID: 5546321495135456957, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
+      propertyPath: buttonId
+      value: 99
+      objectReference: {fileID: 0}
+    - target: {fileID: 5546321495135456957, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
+      propertyPath: pressClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 2d243a49be6aa764da72e5859650b0ad, type: 3}
+    - target: {fileID: 6096357088155531297, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6096357088155531297, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.44
+      objectReference: {fileID: 0}
+    - target: {fileID: 6096357088155531297, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.132
+      objectReference: {fileID: 0}
+    - target: {fileID: 6096357088155531297, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 6096357088155531297, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 6096357088155531297, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6096357088155531297, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6096357088155531297, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6096357088155531297, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6096357088155531297, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8483199883549270333, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a4eb02f87db015a48b62a8ee388e22e3, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2277951212706005216, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8283948207706691816}
+  m_SourcePrefab: {fileID: 100100000, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
+--- !u!1 &1627531341899864502 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2277951212706005216, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
+  m_PrefabInstance: {fileID: 651561446496442710}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8283948207706691816
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1627531341899864502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91f7e5aba72cbc948b58a576acd97bfa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BasketShortcutButton
+  basketChallenge: {fileID: 5531170258704572202}
+  resetDelay: 0.45
+  pressFeedbackColor: {r: 0.15, g: 0.85, b: 0.25, a: 1}
+  completedColor: {r: 0.15, g: 0.85, b: 0.25, a: 1}
+--- !u!4 &6741980821578801527 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6096357088155531297, guid: c1fe0a19c430b714ca1d66d0e7d5cb99, type: 3}
+  m_PrefabInstance: {fileID: 651561446496442710}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1572016813074727164
 PrefabInstance:
   m_ObjectHideFlags: 0
