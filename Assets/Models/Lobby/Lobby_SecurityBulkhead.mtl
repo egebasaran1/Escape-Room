@@ -1,0 +1,9 @@
+newmtl BodyDark
+Kd 0.8 0.8 0.8
+
+newmtl TrimMetal
+Kd 0.8 0.8 0.8
+
+newmtl RedGlass
+Kd 0.8 0.8 0.8
+

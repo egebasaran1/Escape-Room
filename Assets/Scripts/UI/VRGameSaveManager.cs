@@ -7,17 +7,18 @@ using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation;
 
 /// <summary>
 /// Sahneye obje koymaya gerek kalmadan çalışan kalıcı VR oyun kayıt (Save / Checkpoint) yöneticisi.
-/// - Oyuncunun XR Origin konumunu, baktığı yönü, geçen süreyi ve odalardaki bulmaca/kapı durumlarını
+/// - Oyuncunun XR Origin konumunu, baktığı yönü, geçen süreyi ve 4 odadaki tüm bulmaca/kapı/mekanizma durumlarını
 ///   PlayerPrefs (JSON) içine kaydeder.
-/// - Ana Menü'den "Devam Et" seçildiğinde GameScene açılırken 1 kare sonra tüm ilerlemeyi geri yükler.
+/// - Ana Menü'den "Devam Et" seçildiğinde GameScene açılırken 1 kare sonra tüm ilerlemeyi animasyon ve ses tekrarı olmadan geri yükler.
 /// - "Yeniden Başlat" seçildiğinde kaydı temizleyip oyunu en baştan başlatır.
 /// </summary>
 public static class VRGameSaveManager
 {
-    private const string SaveJsonKey = "EscapeRoom_SaveData_v2";
+    private const string SaveJsonKey = "EscapeRoom_SaveData_v3";
 
     [Serializable]
     private class SaveData
@@ -37,6 +38,15 @@ public static class VRGameSaveManager
         public List<BasketStageState> basketChallenges = new List<BasketStageState>();
         public List<string> openedExitDoors = new List<string>();
         public List<string> brokenCrates = new List<string>();
+
+        // Oda 03 (RoomFive) & Oda 04 Kuyu İris Kapağı
+        public List<string> closedWellIrises = new List<string>();
+        public List<ZigzagState> roomFiveZigzags = new List<ZigzagState>();
+        public List<string> roomFiveDispensers = new List<string>();
+        public List<ShapeSocketState> roomFiveSockets = new List<ShapeSocketState>();
+        public List<ShapeBlockPoseState> roomFiveLooseBlocks = new List<ShapeBlockPoseState>();
+        public List<string> roomFiveSolvedWalls = new List<string>();
+        public List<string> roomFiveOpenDoors = new List<string>();
     }
 
     [Serializable]
@@ -52,6 +62,31 @@ public static class VRGameSaveManager
     {
         public string path;
         public int stage;
+    }
+
+    [Serializable]
+    private class ZigzagState
+    {
+        public string path;
+        public int segmentIndex;
+        public float segmentT;
+        public bool isSolved;
+        public int triggeredMask;
+    }
+
+    [Serializable]
+    private class ShapeSocketState
+    {
+        public string socketPath;
+        public string blockPath;
+    }
+
+    [Serializable]
+    private class ShapeBlockPoseState
+    {
+        public string path;
+        public Vector3 position;
+        public Quaternion rotation;
     }
 
     private const string MainMenuSceneName = "MainMenu";
@@ -307,6 +342,93 @@ public static class VRGameSaveManager
                 data.brokenCrates.Add(cratePath);
         }
 
+        // 11) Oda 04 kuyu mekanik iris kapağı (kapandıysa üstünde yürünebilir zemin olarak geri yüklenir)
+        foreach (WellIrisCoverController iris in UnityEngine.Object.FindObjectsByType<WellIrisCoverController>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (iris != null && (iris.IsClosed || GetPrivateField<bool>(iris, "_isClosingOrClosed")))
+                data.closedWellIrises.Add(GetHierarchyPath(iris.transform));
+        }
+
+        // 12) Oda 03 (RoomFive) zikzak kanalı, tavan bırakıcıları, şekil yuvaları ve çıkış kapısı
+        foreach (RoomFive.ZigzagPuzzleController zz in UnityEngine.Object.FindObjectsByType<RoomFive.ZigzagPuzzleController>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (zz == null) continue;
+            int segIdx = GetPrivateField<int>(zz, "_currentSegmentIndex");
+            float segT = GetPrivateField<float>(zz, "_segmentT");
+            int mask = 0;
+            RoomFive.ZigzagPuzzleController.CeilingDropStage[] stages =
+                GetPrivateField<RoomFive.ZigzagPuzzleController.CeilingDropStage[]>(zz, "dropStages");
+            if (stages != null)
+            {
+                for (int i = 0; i < stages.Length && i < 30; i++)
+                {
+                    if (stages[i] != null && stages[i].triggered)
+                        mask |= (1 << i);
+                }
+            }
+            if (zz.IsSolved || segIdx > 0 || segT > 0.01f || mask != 0)
+            {
+                data.roomFiveZigzags.Add(new ZigzagState
+                {
+                    path = GetHierarchyPath(zz.transform),
+                    segmentIndex = segIdx,
+                    segmentT = segT,
+                    isSolved = zz.IsSolved,
+                    triggeredMask = mask
+                });
+            }
+        }
+
+        HashSet<string> socketedBlockPaths = new HashSet<string>();
+        foreach (RoomFive.ShapeSocketInteractor sock in UnityEngine.Object.FindObjectsByType<RoomFive.ShapeSocketInteractor>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (sock != null && sock.IsSatisfied)
+            {
+                string bPath = sock.PlacedBlock != null ? GetHierarchyPath(sock.PlacedBlock.transform) : string.Empty;
+                if (!string.IsNullOrEmpty(bPath))
+                    socketedBlockPaths.Add(bPath);
+                data.roomFiveSockets.Add(new ShapeSocketState
+                {
+                    socketPath = GetHierarchyPath(sock.transform),
+                    blockPath = bPath
+                });
+            }
+        }
+
+        foreach (RoomFive.CeilingBlockDispenser disp in UnityEngine.Object.FindObjectsByType<RoomFive.CeilingBlockDispenser>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (disp != null && disp.HasTriggered)
+            {
+                data.roomFiveDispensers.Add(GetHierarchyPath(disp.transform));
+                RoomFive.ShapeBlock blk = GetPrivateField<RoomFive.ShapeBlock>(disp, "containedBlock");
+                if (blk != null && !blk.IsLocked)
+                {
+                    string bp = GetHierarchyPath(blk.transform);
+                    if (!socketedBlockPaths.Contains(bp))
+                    {
+                        data.roomFiveLooseBlocks.Add(new ShapeBlockPoseState
+                        {
+                            path = bp,
+                            position = blk.transform.position,
+                            rotation = blk.transform.rotation
+                        });
+                    }
+                }
+            }
+        }
+
+        foreach (RoomFive.ShapeWallPuzzleController wall in UnityEngine.Object.FindObjectsByType<RoomFive.ShapeWallPuzzleController>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (wall != null && wall.IsSolved)
+                data.roomFiveSolvedWalls.Add(GetHierarchyPath(wall.transform));
+        }
+
+        foreach (RoomFive.SlidingExitDoor r5Door in UnityEngine.Object.FindObjectsByType<RoomFive.SlidingExitDoor>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (r5Door != null && r5Door.IsOpen)
+                data.roomFiveOpenDoors.Add(GetHierarchyPath(r5Door.transform));
+        }
+
         string json = JsonUtility.ToJson(data);
         PlayerPrefs.SetString(SaveJsonKey, json);
         PlayerPrefs.Save();
@@ -501,7 +623,7 @@ public static class VRGameSaveManager
                 RestoreBasketChallengeImmediate(basket, st.stage);
         }
 
-        // 10) Oda 2 çıkış kapısı (animasyonsuz anında açık konuma getir)
+        // 10) Oda 4 çıkış kapısı (animasyonsuz anında açık konuma getir)
         foreach (string path in data.openedExitDoors)
         {
             Transform tr = FindByHierarchyPath(path);
@@ -509,7 +631,18 @@ public static class VRGameSaveManager
                 OpenExitDoorImmediate(exitDoor);
         }
 
-        // Köprü/kapı collider dönüşümleri fizik motoruna işlensin ki oyuncu köprü üstündeyse bile zemin bulunsun
+        // 10b) Oda 4 kuyu mekanik iris kapağı (animasyonsuz ve sessiz anında kilitli/kapalı)
+        foreach (string path in data.closedWellIrises)
+        {
+            Transform tr = FindByHierarchyPath(path);
+            if (tr != null && tr.TryGetComponent<WellIrisCoverController>(out var iris))
+                CloseWellIrisImmediate(iris);
+        }
+
+        // 10c) Oda 3 (RoomFive) zikzak, tavan bırakıcıları, şekil blokları, yuvalar ve çıkış kapısı
+        RestoreRoomFiveImmediate(data);
+
+        // Köprü/iris/kapı collider dönüşümleri fizik motoruna işlensin ki oyuncu üstündeyse bile zemin bulunsun
         Physics.SyncTransforms();
 
         // 11) Oyuncuyu kaydettiği konuma güvenli şekilde taşı (zemin doğrulamalı + XR Origin uyumlu)
@@ -621,6 +754,215 @@ public static class VRGameSaveManager
             leftLeaf.localPosition = leftClosed + Vector3.right * slideDist;
         if (rightLeaf != null)
             rightLeaf.localPosition = rightClosed + Vector3.left * slideDist;
+    }
+
+    private static void CloseWellIrisImmediate(WellIrisCoverController iris)
+    {
+        if (iris == null)
+            return;
+
+        SetPrivateField(iris, "_isClosingOrClosed", true);
+        SetPrivateField(iris, "_isFullyClosed", true);
+
+        MethodInfo applyState = typeof(WellIrisCoverController).GetMethod("ApplyIrisState", BindingFlags.NonPublic | BindingFlags.Instance);
+        applyState?.Invoke(iris, new object[] { 1f, true });
+
+        TeleportationArea sealArea = GetPrivateField<TeleportationArea>(iris, "sealTeleportArea");
+        if (sealArea != null)
+            sealArea.enabled = true;
+
+        Color cyan = GetPrivateField<Color>(iris, "lockedCyanColor");
+        float intensity = GetPrivateField<float>(iris, "lockedEmissionIntensity");
+        MethodInfo applyLed = typeof(WellIrisCoverController).GetMethod("ApplyLedColor", BindingFlags.NonPublic | BindingFlags.Instance);
+        applyLed?.Invoke(iris, new object[] { cyan, intensity });
+    }
+
+    private static void RestoreRoomFiveImmediate(SaveData data)
+    {
+        // 1) Tavan blok bırakıcıları (animasyonsuz aç + bloğu serbest bırak)
+        foreach (string path in data.roomFiveDispensers)
+        {
+            Transform tr = FindByHierarchyPath(path);
+            if (tr == null || !tr.TryGetComponent<RoomFive.CeilingBlockDispenser>(out var disp))
+                continue;
+
+            SetPrivateField(disp, "_hasTriggered", true);
+            Collider hatchCol = GetPrivateField<Collider>(disp, "hatchCollider");
+            if (hatchCol != null) hatchCol.enabled = false;
+
+            Transform hatchPivot = GetPrivateField<Transform>(disp, "hatchPivot");
+            if (hatchPivot != null)
+            {
+                Quaternion closedRot = GetPrivateField<Quaternion>(disp, "_closedLocalRotation");
+                float openAngle = GetPrivateField<float>(disp, "openAngle");
+                Vector3 localAxis = GetPrivateField<Vector3>(disp, "localOpenAxis");
+                Vector3 axis = localAxis.sqrMagnitude > 0.0001f ? localAxis.normalized : Vector3.back;
+                hatchPivot.localRotation = closedRot * Quaternion.AngleAxis(openAngle, axis);
+            }
+
+            Renderer led = GetPrivateField<Renderer>(disp, "statusLedRenderer");
+            Color unlockedCol = GetPrivateField<Color>(disp, "unlockedLedColor");
+            float em = GetPrivateField<float>(disp, "ledEmissionIntensity");
+            RoomFive.LedVisualUtility.ApplyColor(led, unlockedCol, em);
+
+            RoomFive.ShapeBlock blk = GetPrivateField<RoomFive.ShapeBlock>(disp, "containedBlock");
+            if (blk != null)
+                blk.ReleaseFromDispenser();
+        }
+
+        // 2) Zikzak kanalı ilerlemesi
+        foreach (ZigzagState st in data.roomFiveZigzags)
+        {
+            Transform tr = FindByHierarchyPath(st.path);
+            if (tr == null || !tr.TryGetComponent<RoomFive.ZigzagPuzzleController>(out var zz))
+                continue;
+
+            RoomFive.ZigzagPuzzleController.CeilingDropStage[] stages =
+                GetPrivateField<RoomFive.ZigzagPuzzleController.CeilingDropStage[]>(zz, "dropStages");
+            Renderer[] milestoneLeds = GetPrivateField<Renderer[]>(zz, "stageMilestoneRenderers");
+            Color solvedCol = GetPrivateField<Color>(zz, "solvedColor");
+            float em = GetPrivateField<float>(zz, "ledEmissionIntensity");
+
+            if (stages != null)
+            {
+                for (int i = 0; i < stages.Length && i < 30; i++)
+                {
+                    if (stages[i] != null && (st.isSolved || (st.triggeredMask & (1 << i)) != 0))
+                    {
+                        stages[i].triggered = true;
+                        if (milestoneLeds != null && i < milestoneLeds.Length)
+                            RoomFive.LedVisualUtility.ApplyColor(milestoneLeds[i], solvedCol, em);
+                    }
+                }
+            }
+
+            SetPrivateField(zz, "_currentSegmentIndex", st.segmentIndex);
+            SetPrivateField(zz, "_segmentT", st.segmentT);
+
+            if (st.isSolved)
+            {
+                SetPrivateField(zz, "_isSolved", true);
+                List<Vector2> wps = GetPrivateField<List<Vector2>>(zz, "waypoints");
+                if (wps != null && wps.Count >= 2)
+                {
+                    SetPrivateField(zz, "_currentSegmentIndex", wps.Count - 2);
+                    SetPrivateField(zz, "_segmentT", 1f);
+                }
+
+                MethodInfo applyStatus = typeof(RoomFive.ZigzagPuzzleController).GetMethod("ApplyStatusColor", BindingFlags.NonPublic | BindingFlags.Instance);
+                applyStatus?.Invoke(zz, new object[] { solvedCol });
+
+                RoomFive.ZigzagRodInteractable rod = GetPrivateField<RoomFive.ZigzagRodInteractable>(zz, "rodInteractable");
+                if (rod != null) rod.SetLocked(true);
+            }
+
+            MethodInfo updateRod = typeof(RoomFive.ZigzagPuzzleController).GetMethod("UpdateRodTransform", BindingFlags.NonPublic | BindingFlags.Instance);
+            updateRod?.Invoke(zz, null);
+        }
+
+        // 3) Yerdeki (henüz yuvaya takılmamış) serbest şekil bloklarını kayıtlı pozisyonlarına koy
+        foreach (ShapeBlockPoseState bp in data.roomFiveLooseBlocks)
+        {
+            Transform tr = FindByHierarchyPath(bp.path);
+            if (tr != null && tr.TryGetComponent<RoomFive.ShapeBlock>(out var blk))
+            {
+                blk.ReleaseFromDispenser();
+                blk.transform.SetPositionAndRotation(bp.position, bp.rotation);
+                if (blk.TryGetComponent<Rigidbody>(out var rb))
+                {
+                    rb.linearVelocity = Vector3.zero;
+                    rb.angularVelocity = Vector3.zero;
+                }
+            }
+        }
+
+        // 4) Şekil yuvaları & duvar bulmacası
+        HashSet<string> solvedWallPaths = new HashSet<string>(data.roomFiveSolvedWalls);
+        foreach (ShapeSocketState ss in data.roomFiveSockets)
+        {
+            Transform sockTr = FindByHierarchyPath(ss.socketPath);
+            if (sockTr == null || !sockTr.TryGetComponent<RoomFive.ShapeSocketInteractor>(out var sock))
+                continue;
+
+            RoomFive.ShapeBlock blk = null;
+            if (!string.IsNullOrEmpty(ss.blockPath))
+            {
+                Transform blkTr = FindByHierarchyPath(ss.blockPath);
+                if (blkTr != null) blk = blkTr.GetComponent<RoomFive.ShapeBlock>();
+            }
+            if (blk == null)
+            {
+                foreach (RoomFive.ShapeBlock cand in UnityEngine.Object.FindObjectsByType<RoomFive.ShapeBlock>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                {
+                    if (cand != null && cand.ShapeType == sock.RequiredShape)
+                    {
+                        blk = cand;
+                        break;
+                    }
+                }
+            }
+
+            RoomFive.ShapeWallPuzzleController wall = GetPrivateField<RoomFive.ShapeWallPuzzleController>(sock, "wallController");
+            bool wallSolved = wall != null && solvedWallPaths.Contains(GetHierarchyPath(wall.transform));
+
+            Transform targetAttach = sock.attachTransform != null ? sock.attachTransform : sock.transform;
+            if (blk != null)
+            {
+                blk.ReleaseFromDispenser();
+                blk.transform.SetPositionAndRotation(targetAttach.position, targetAttach.rotation);
+                if (wallSolved)
+                    blk.LockInSocket(new Pose(targetAttach.position, targetAttach.rotation));
+            }
+
+            if (wallSolved)
+            {
+                PropertyInfo placedProp = typeof(RoomFive.ShapeSocketInteractor).GetProperty("PlacedBlock", BindingFlags.Public | BindingFlags.Instance);
+                placedProp?.SetValue(sock, blk);
+                sock.LockSolvedBlock(true);
+            }
+        }
+
+        foreach (string path in data.roomFiveSolvedWalls)
+        {
+            Transform tr = FindByHierarchyPath(path);
+            if (tr == null || !tr.TryGetComponent<RoomFive.ShapeWallPuzzleController>(out var wall))
+                continue;
+
+            SetPrivateField(wall, "_isSolved", true);
+            Renderer mainLed = GetPrivateField<Renderer>(wall, "mainStatusLedRenderer");
+            Color solvedCol = GetPrivateField<Color>(wall, "solvedLedColor");
+            float em = GetPrivateField<float>(wall, "ledEmissionIntensity");
+            RoomFive.LedVisualUtility.ApplyColor(mainLed, solvedCol, em);
+        }
+
+        // 5) Oda 3 (RoomFive) çıkış kapısı (animasyonsuz ve sessiz anında açık)
+        foreach (string path in data.roomFiveOpenDoors)
+        {
+            Transform tr = FindByHierarchyPath(path);
+            if (tr == null || !tr.TryGetComponent<RoomFive.SlidingExitDoor>(out var r5Door))
+                continue;
+
+            SetPrivateField(r5Door, "_isOpening", true);
+            SetPrivateField(r5Door, "_hasCompleted", true);
+
+            Transform leaf = GetPrivateField<Transform>(r5Door, "doorLeaf");
+            Vector3 closedPos = GetPrivateField<Vector3>(r5Door, "_closedLocalPos");
+            Vector3 openOffset = GetPrivateField<Vector3>(r5Door, "openOffset");
+            if (leaf != null)
+                leaf.localPosition = closedPos + openOffset;
+
+            Renderer led = GetPrivateField<Renderer>(r5Door, "statusLedRenderer");
+            Color unlockedCol = GetPrivateField<Color>(r5Door, "unlockedLedColor");
+            float em = GetPrivateField<float>(r5Door, "ledEmissionIntensity");
+            RoomFive.LedVisualUtility.ApplyColor(led, unlockedCol, em);
+
+            // Kapı veya üstünde OcclusionPortal varsa aç
+            OcclusionPortal portal = r5Door.GetComponentInChildren<OcclusionPortal>(true);
+            if (portal == null && r5Door.transform.parent != null)
+                portal = r5Door.transform.parent.GetComponentInChildren<OcclusionPortal>(true);
+            if (portal != null)
+                portal.open = true;
+        }
     }
 
     private static IEnumerator TeleportPlayerSafelyRoutine(Vector3 savedFeetPos, float savedYaw)

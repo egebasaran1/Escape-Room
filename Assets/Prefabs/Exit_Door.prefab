@@ -54,6 +54,10 @@ MonoBehaviour:
   statusLedMaterialIndex: 2
   slideDistance: 1.12
   openDuration: 1.6
+  autoCloseBehindPlayer: 1
+  passThroughForwardDistance: 1.35
+  maxLateralOffset: 2.4
+  closeDuration: 1.1
   lockedColor: {r: 0.9, g: 0.12, b: 0.12, a: 1}
   unlockedColor: {r: 0.12, g: 0.95, b: 0.3, a: 1}
   openClip: {fileID: 8300000, guid: eb6b141ce40727942bbaf7e80f8d5fc0, type: 3}
