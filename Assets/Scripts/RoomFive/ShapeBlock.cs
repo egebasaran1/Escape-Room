@@ -18,6 +18,7 @@ namespace RoomFive
 
         private Rigidbody _rigidbody;
         private XRGrabInteractable _grabInteractable;
+        private Transform _spawnReferenceParent;
         private HapticImpulsePlayer _lastHapticPlayer;
         private float _lastHandSelectTime = -10f;
         private bool _isLocked;
@@ -30,6 +31,7 @@ namespace RoomFive
         {
             _rigidbody = GetComponent<Rigidbody>();
             _grabInteractable = GetComponent<XRGrabInteractable>();
+            _spawnReferenceParent = transform.parent;
         }
 
         private void OnEnable()
@@ -55,9 +57,13 @@ namespace RoomFive
             if (_isLocked)
                 return;
 
-            if (_rigidbody != null && !_rigidbody.isKinematic && transform.position.y < fallRespawnY)
+            if (_rigidbody != null && !_rigidbody.isKinematic)
             {
-                RespawnToSafeFloorPoint();
+                float refY = _spawnReferenceParent != null ? _spawnReferenceParent.position.y : 0f;
+                if (transform.position.y < refY + fallRespawnY)
+                {
+                    RespawnToSafeFloorPoint();
+                }
             }
         }
 
@@ -75,6 +81,9 @@ namespace RoomFive
             }
 
             transform.SetPositionAndRotation(_lockedWorldPose.position, _lockedWorldPose.rotation);
+
+            if (TryGetComponent<PuzzleItemRespawnGuard>(out var respawnGuard))
+                respawnGuard.DisarmPermanently();
         }
 
         public void ConfigureInitialState(ShapeType type, Vector3 safePos)
@@ -138,6 +147,9 @@ namespace RoomFive
             }
 
             transform.SetPositionAndRotation(_lockedWorldPose.position, _lockedWorldPose.rotation);
+
+            if (TryGetComponent<PuzzleItemRespawnGuard>(out var respawnGuard))
+                respawnGuard.DisarmPermanently();
         }
 
         public bool TrySendRecentHandHaptic(float amplitude, float duration, float maxAgeSeconds = 2.5f)
@@ -177,20 +189,32 @@ namespace RoomFive
             }
         }
 
-        private void RespawnToSafeFloorPoint()
+        public Vector3 GetSafeRespawnWorldPosition()
+        {
+            return _spawnReferenceParent != null
+                ? _spawnReferenceParent.TransformPoint(safeRespawnPosition)
+                : safeRespawnPosition;
+        }
+
+        public void RespawnToSafeFloorPoint()
         {
             if (_grabInteractable != null && _grabInteractable.isSelected && _grabInteractable.interactionManager != null)
             {
                 _grabInteractable.interactionManager.CancelInteractableSelection((IXRSelectInteractable)_grabInteractable);
             }
 
+            Vector3 targetWorldPos = GetSafeRespawnWorldPosition();
+            Quaternion targetWorldRot = _spawnReferenceParent != null ? _spawnReferenceParent.rotation : Quaternion.identity;
+
             if (_rigidbody != null)
             {
                 _rigidbody.linearVelocity = Vector3.zero;
                 _rigidbody.angularVelocity = Vector3.zero;
+                _rigidbody.position = targetWorldPos;
+                _rigidbody.rotation = targetWorldRot;
             }
 
-            transform.SetPositionAndRotation(safeRespawnPosition, Quaternion.identity);
+            transform.SetPositionAndRotation(targetWorldPos, targetWorldRot);
         }
     }
 }

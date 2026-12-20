@@ -1,0 +1,12 @@
+newmtl FixtureBlack
+Kd 0.8 0.8 0.8
+
+newmtl FixtureBrass
+Kd 0.8 0.8 0.8
+
+newmtl FixtureDarkInner
+Kd 0.8 0.8 0.8
+
+newmtl FixtureLens
+Kd 0.8 0.8 0.8
+

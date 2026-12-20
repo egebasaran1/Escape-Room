@@ -119,6 +119,9 @@ public class CabinetLockController : MonoBehaviour
 
         if (keyTransform != null)
         {
+            if (keyTransform.TryGetComponent<PuzzleItemRespawnGuard>(out var respawnGuard))
+                respawnGuard.DisarmPermanently();
+
             foreach (Collider col in keyTransform.GetComponentsInChildren<Collider>(true))
                 col.enabled = false;
 

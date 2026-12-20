@@ -1,0 +1,9 @@
+newmtl IrisBladeArmor
+Kd 0.8 0.8 0.8
+
+newmtl IrisBladeRib
+Kd 0.8 0.8 0.8
+
+newmtl IrisLed
+Kd 0.8 0.8 0.8
+

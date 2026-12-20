@@ -3532,6 +3532,7 @@ GameObject:
   - component: {fileID: 5282674100097802731}
   - component: {fileID: 7335417360435278145}
   - component: {fileID: 5233910235072218726}
+  - component: {fileID: 7663653113435292230}
   m_Layer: 0
   m_Name: Block_Rectangle
   m_TagString: Untagged
@@ -3803,7 +3804,33 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomFive.ShapeBlock
   shapeType: 2
   fallRespawnY: -1
-  safeRespawnPosition: {x: 0.2, y: 0.55, z: 6}
+  safeRespawnPosition: {x: 0.2, y: 0.5, z: 6}
+--- !u!114 &7663653113435292230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2292050381691574770}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad8335ad13d8dd54db004a8f2b333a3a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PuzzleItemRespawnGuard
+  referenceSpace: {fileID: 0}
+  useCustomLocalHome: 1
+  customLocalHomePosition: {x: 0.2, y: 0.5, z: 6}
+  customLocalHomeEuler: {x: 0, y: 0, z: 0}
+  respawnVerticalPadding: 0.03
+  maxDropBelowHome: 1.2
+  maxDistanceFromHome: 7.5
+  respawnOnHazardTag: 0
+  hazardTag: Floor
+  hazardRespawnDelay: 0.5
+  outOfBoundsDelay: 1.5
+  instantVoidDropDepth: 6
+  audioSource: {fileID: 0}
+  respawnClip: {fileID: 0}
 --- !u!1 &2292717100135649839
 GameObject:
   m_ObjectHideFlags: 0
@@ -6404,6 +6431,7 @@ GameObject:
   - component: {fileID: 5043401757321847173}
   - component: {fileID: 8040580949113190602}
   - component: {fileID: 1181456276047333497}
+  - component: {fileID: 6815082980867581402}
   m_Layer: 0
   m_Name: Block_Square
   m_TagString: Untagged
@@ -6675,7 +6703,33 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomFive.ShapeBlock
   shapeType: 1
   fallRespawnY: -1
-  safeRespawnPosition: {x: 0.2, y: 0.55, z: 4.9}
+  safeRespawnPosition: {x: 0.2, y: 0.5, z: 4.9}
+--- !u!114 &6815082980867581402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3255558370953515350}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad8335ad13d8dd54db004a8f2b333a3a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PuzzleItemRespawnGuard
+  referenceSpace: {fileID: 0}
+  useCustomLocalHome: 1
+  customLocalHomePosition: {x: 0.2, y: 0.5, z: 4.9}
+  customLocalHomeEuler: {x: 0, y: 0, z: 0}
+  respawnVerticalPadding: 0.03
+  maxDropBelowHome: 1.2
+  maxDistanceFromHome: 7.5
+  respawnOnHazardTag: 0
+  hazardTag: Floor
+  hazardRespawnDelay: 0.5
+  outOfBoundsDelay: 1.5
+  instantVoidDropDepth: 6
+  audioSource: {fileID: 0}
+  respawnClip: {fileID: 0}
 --- !u!1 &3270492533066032876
 GameObject:
   m_ObjectHideFlags: 0
@@ -11283,6 +11337,7 @@ GameObject:
   - component: {fileID: 5325239642909466847}
   - component: {fileID: 5833055235081025635}
   - component: {fileID: 3153585151222428099}
+  - component: {fileID: 6522538236128659848}
   m_Layer: 0
   m_Name: Block_Star
   m_TagString: Untagged
@@ -11555,7 +11610,33 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomFive.ShapeBlock
   shapeType: 3
   fallRespawnY: -1
-  safeRespawnPosition: {x: 0.2, y: 0.55, z: 7.1}
+  safeRespawnPosition: {x: 0.2, y: 0.5, z: 7.1}
+--- !u!114 &6522538236128659848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5511733957550846350}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad8335ad13d8dd54db004a8f2b333a3a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PuzzleItemRespawnGuard
+  referenceSpace: {fileID: 0}
+  useCustomLocalHome: 1
+  customLocalHomePosition: {x: 0.2, y: 0.5, z: 7.1}
+  customLocalHomeEuler: {x: 0, y: 0, z: 0}
+  respawnVerticalPadding: 0.03
+  maxDropBelowHome: 1.2
+  maxDistanceFromHome: 7.5
+  respawnOnHazardTag: 0
+  hazardTag: Floor
+  hazardRespawnDelay: 0.5
+  outOfBoundsDelay: 1.5
+  instantVoidDropDepth: 6
+  audioSource: {fileID: 0}
+  respawnClip: {fileID: 0}
 --- !u!1 &5544628553503836965
 GameObject:
   m_ObjectHideFlags: 0
@@ -17930,6 +18011,7 @@ GameObject:
   - component: {fileID: 3318845554874814098}
   - component: {fileID: 3453893198908797365}
   - component: {fileID: 4903460244755339025}
+  - component: {fileID: 3415726093035956370}
   m_Layer: 0
   m_Name: Block_Circle
   m_TagString: Untagged
@@ -18202,7 +18284,33 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomFive.ShapeBlock
   shapeType: 0
   fallRespawnY: -1
-  safeRespawnPosition: {x: 0.2, y: 0.55, z: 3.8}
+  safeRespawnPosition: {x: 0.2, y: 0.5, z: 3.8}
+--- !u!114 &3415726093035956370
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8667871817145737431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad8335ad13d8dd54db004a8f2b333a3a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PuzzleItemRespawnGuard
+  referenceSpace: {fileID: 0}
+  useCustomLocalHome: 1
+  customLocalHomePosition: {x: 0.2, y: 0.5, z: 3.8}
+  customLocalHomeEuler: {x: 0, y: 0, z: 0}
+  respawnVerticalPadding: 0.03
+  maxDropBelowHome: 1.2
+  maxDistanceFromHome: 7.5
+  respawnOnHazardTag: 0
+  hazardTag: Floor
+  hazardRespawnDelay: 0.5
+  outOfBoundsDelay: 1.5
+  instantVoidDropDepth: 6
+  audioSource: {fileID: 0}
+  respawnClip: {fileID: 0}
 --- !u!1 &8704242990924207244
 GameObject:
   m_ObjectHideFlags: 0
