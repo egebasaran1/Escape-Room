@@ -58,6 +58,10 @@ public class Room2BasketChallenge : MonoBehaviour
     private Vector3 _hoopTargetPos;
     private bool _moveHoop;
 
+    public bool IsCompleted => _isCompleted;
+    public int CurrentStage => _currentStage;
+    public int TotalStages => (hoopPositions != null && hoopPositions.Length > 0) ? hoopPositions.Length : 3;
+
     private Vector3 _bridgeFullScale;
     private Vector3 _bridgeNearEdge;
     private Vector3 _bridgeExtendDir;
