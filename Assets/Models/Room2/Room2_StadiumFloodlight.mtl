@@ -1,0 +1,12 @@
+newmtl FloodMetal
+Kd 0.8 0.8 0.8
+
+newmtl FloodChrome
+Kd 0.8 0.8 0.8
+
+newmtl FloodBody
+Kd 0.8 0.8 0.8
+
+newmtl FloodGlow
+Kd 0.8 0.8 0.8
+

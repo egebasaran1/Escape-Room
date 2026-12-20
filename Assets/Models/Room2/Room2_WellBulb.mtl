@@ -1,0 +1,6 @@
+newmtl WellMetal
+Kd 0.8 0.8 0.8
+
+newmtl WellBulbGlow
+Kd 0.8 0.8 0.8
+
