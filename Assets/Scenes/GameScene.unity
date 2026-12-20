@@ -3914,7 +3914,7 @@ OcclusionArea:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1059827005}
   serializedVersion: 2
-  m_Size: {x: 36, y: 20.861, z: 125}
+  m_Size: {x: 36, y: 20.861, z: 124.694084}
   m_Center: {x: 0, y: 0, z: 0}
   m_IsViewVolume: 1
 --- !u!4 &1059827007
@@ -3926,7 +3926,7 @@ Transform:
   m_GameObject: {fileID: 1059827005}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.0819998, y: 8.9555, z: 40.2}
+  m_LocalPosition: {x: 2.0819998, y: 8.9555, z: 40.211163}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
