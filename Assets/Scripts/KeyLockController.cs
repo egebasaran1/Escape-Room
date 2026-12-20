@@ -61,6 +61,9 @@ public class KeyLockController : MonoBehaviour
         if (_isUnlocked) return;
         _isUnlocked = true;
 
+        if (args.interactableObject.transform.TryGetComponent<PuzzleItemRespawnGuard>(out var respawnGuard))
+            respawnGuard.DisarmPermanently();
+
         if (args.interactableObject.transform.TryGetComponent<Collider>(out var keyCol))
             keyCol.enabled = false;
 
