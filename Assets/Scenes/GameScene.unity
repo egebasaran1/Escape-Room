@@ -4612,6 +4612,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3903134070038392853, guid: e0a4cf6fcc49fd349bbbf3afe2a193c4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.556
+      objectReference: {fileID: 0}
+    - target: {fileID: 3903134070038392853, guid: e0a4cf6fcc49fd349bbbf3afe2a193c4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.007
+      objectReference: {fileID: 0}
+    - target: {fileID: 3903134070038392853, guid: e0a4cf6fcc49fd349bbbf3afe2a193c4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.705
+      objectReference: {fileID: 0}
+    - target: {fileID: 4676692367295578226, guid: e0a4cf6fcc49fd349bbbf3afe2a193c4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.351
+      objectReference: {fileID: 0}
+    - target: {fileID: 4676692367295578226, guid: e0a4cf6fcc49fd349bbbf3afe2a193c4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.368
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4830,9 +4850,17 @@ PrefabInstance:
       propertyPath: m_text
       value: "Z\u0130KZAK VE \u015EEK\u0130L"
       objectReference: {fileID: 0}
+    - target: {fileID: 54949676039961858, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     - target: {fileID: 346620925849534834, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
       propertyPath: m_text
       value: ODA 03
+      objectReference: {fileID: 0}
+    - target: {fileID: 346620925849534834, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
       objectReference: {fileID: 0}
     - target: {fileID: 723597267376955768, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
       propertyPath: badgeEn
@@ -4908,7 +4936,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1541710508472291651, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.85
+      value: 1.539
       objectReference: {fileID: 0}
     - target: {fileID: 1541710508472291651, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4942,12 +4970,24 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1950513356941989457, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 2432623753669464847, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
       propertyPath: m_text
       value: "Sol duvardaki zikzak kanalda bulunan \xE7ubu\u011Fu tutup sonuna kadar
         s\xFCr\xFCkleyerek tavandan \u015Fekil bloklar\u0131n\u0131 d\xFC\u015F\xFCr.\n\nD\xFC\u015Fen
         bloklar\u0131 sa\u011F duvardaki e\u015Fle\u015Fen yuvalara yerle\u015Ftirerek
         \xE7\u0131k\u0131\u015F kap\u0131s\u0131n\u0131 a\xE7."
+      objectReference: {fileID: 0}
+    - target: {fileID: 2432623753669464847, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294767328
+      objectReference: {fileID: 0}
+    - target: {fileID: 2432623753669464847, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
       objectReference: {fileID: 0}
     - target: {fileID: 6679035746910413175, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
       propertyPath: m_Color.b
