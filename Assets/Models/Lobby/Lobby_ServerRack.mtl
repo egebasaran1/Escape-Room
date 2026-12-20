@@ -1,0 +1,16 @@
+newmtl Rack_Dark
+Kd 0.110 0.130 0.160
+d 1.0
+
+newmtl Rack_Steel
+Kd 0.560 0.600 0.650
+d 1.0
+
+newmtl Rack_LedGreen
+Kd 0.150 0.950 0.400
+d 1.0
+
+newmtl Rack_LedCyan
+Kd 0.160 0.800 0.960
+d 1.0
+

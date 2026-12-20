@@ -1,0 +1,8 @@
+newmtl Duct_Steel
+Kd 0.640 0.680 0.730
+d 1.0
+
+newmtl Duct_Dark
+Kd 0.160 0.180 0.220
+d 1.0
+

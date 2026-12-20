@@ -1,0 +1,12 @@
+newmtl Sink_Ceramic
+Kd 0.900 0.920 0.940
+d 1.0
+
+newmtl Sink_Chrome
+Kd 0.760 0.790 0.830
+d 1.0
+
+newmtl Sink_Mirror
+Kd 0.840 0.900 0.950
+d 1.0
+

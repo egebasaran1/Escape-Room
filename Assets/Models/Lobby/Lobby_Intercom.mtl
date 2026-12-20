@@ -1,0 +1,12 @@
+newmtl Intercom_Dark
+Kd 0.140 0.160 0.190
+d 1.0
+
+newmtl Intercom_Steel
+Kd 0.720 0.750 0.790
+d 1.0
+
+newmtl Intercom_LED
+Kd 0.150 0.920 0.380
+d 1.0
+

@@ -1,0 +1,28 @@
+newmtl Doc_Coat
+Kd 0.900 0.920 0.940
+d 1.0
+
+newmtl Doc_Scrubs
+Kd 0.130 0.240 0.320
+d 1.0
+
+newmtl Doc_Pants
+Kd 0.120 0.140 0.170
+d 1.0
+
+newmtl Doc_Shoes
+Kd 0.080 0.080 0.100
+d 1.0
+
+newmtl Doc_Skin
+Kd 0.800 0.660 0.560
+d 1.0
+
+newmtl Doc_Clipboard
+Kd 0.340 0.220 0.140
+d 1.0
+
+newmtl Doc_Paper
+Kd 0.950 0.950 0.920
+d 1.0
+

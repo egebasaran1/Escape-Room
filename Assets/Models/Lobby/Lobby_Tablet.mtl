@@ -1,0 +1,8 @@
+newmtl Tablet_Body
+Kd 0.110 0.130 0.170
+d 1.0
+
+newmtl Tablet_Screen
+Kd 0.180 0.850 0.950
+d 1.0
+
