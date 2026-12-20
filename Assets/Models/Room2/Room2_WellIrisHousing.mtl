@@ -1,0 +1,9 @@
+newmtl IrisFrameDark
+Kd 0.8 0.8 0.8
+
+newmtl IrisSteelTrim
+Kd 0.8 0.8 0.8
+
+newmtl IrisLed
+Kd 0.8 0.8 0.8
+
