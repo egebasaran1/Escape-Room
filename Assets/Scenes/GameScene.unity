@@ -1424,8 +1424,8 @@ Transform:
   m_GameObject: {fileID: 100025}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.035, y: 0.105, z: 37.7}
-  m_LocalScale: {x: 3.07, y: 0.2, z: 2.2}
+  m_LocalPosition: {x: 2.035, y: 0.105, z: 37.7246}
+  m_LocalScale: {x: 3.07, y: 0.2, z: 2.2492015}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 100024}
@@ -3566,6 +3566,7 @@ Transform:
   - {fileID: 2079479015}
   - {fileID: 2044118098}
   - {fileID: 1237062996}
+  - {fileID: 1739573239}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &699528946
@@ -4316,7 +4317,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 346620925849534834, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
       propertyPath: m_text
-      value: ODA 03
+      value: ODA 04
       objectReference: {fileID: 0}
     - target: {fileID: 346620925849534834, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -4324,11 +4325,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 723597267376955768, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
       propertyPath: badgeEn
-      value: CHAMBER 03
+      value: CHAMBER 04
       objectReference: {fileID: 0}
     - target: {fileID: 723597267376955768, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
       propertyPath: badgeTr
-      value: ODA 03
+      value: ODA 04
       objectReference: {fileID: 0}
     - target: {fileID: 723597267376955768, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
       propertyPath: titleEn
@@ -4817,6 +4818,175 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8830dbaa23a74094694ae745ad83174b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlidingDoorController
+--- !u!1001 &1739573238
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 698821678}
+    m_Modifications:
+    - target: {fileID: 54949676039961858, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_text
+      value: "Z\u0130KZAK VE \u015EEK\u0130L"
+      objectReference: {fileID: 0}
+    - target: {fileID: 346620925849534834, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_text
+      value: ODA 03
+      objectReference: {fileID: 0}
+    - target: {fileID: 723597267376955768, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: badgeEn
+      value: CHAMBER 03
+      objectReference: {fileID: 0}
+    - target: {fileID: 723597267376955768, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: badgeTr
+      value: ODA 03
+      objectReference: {fileID: 0}
+    - target: {fileID: 723597267376955768, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: titleEn
+      value: ZIGZAG & SHAPES
+      objectReference: {fileID: 0}
+    - target: {fileID: 723597267376955768, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: titleTr
+      value: "Z\u0130KZAK VE \u015EEK\u0130L"
+      objectReference: {fileID: 0}
+    - target: {fileID: 723597267376955768, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: messageEn
+      value: 'Grab the rod on the left zigzag track and guide it to the end to drop
+        shape blocks from the ceiling.
+
+
+        Place each block into its matching
+        socket on the right wall to open the exit door.'
+      objectReference: {fileID: 0}
+    - target: {fileID: 723597267376955768, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: messageTr
+      value: "Sol duvardaki zikzak kanalda bulunan \xE7ubu\u011Fu tutup sonuna kadar
+        s\xFCr\xFCkleyerek tavandan \u015Fekil bloklar\u0131n\u0131 d\xFC\u015F\xFCr.\n\nD\xFC\u015Fen
+        bloklar\u0131 sa\u011F duvardaki e\u015Fle\u015Fen yuvalara yerle\u015Ftirerek
+        \xE7\u0131k\u0131\u015F kap\u0131s\u0131n\u0131 a\xE7."
+      objectReference: {fileID: 0}
+    - target: {fileID: 723597267376955768, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: accentColor.b
+      value: 0.98
+      objectReference: {fileID: 0}
+    - target: {fileID: 723597267376955768, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: accentColor.g
+      value: 0.44
+      objectReference: {fileID: 0}
+    - target: {fileID: 723597267376955768, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: accentColor.r
+      value: 0.58
+      objectReference: {fileID: 0}
+    - target: {fileID: 1367237067995118661, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98
+      objectReference: {fileID: 0}
+    - target: {fileID: 1367237067995118661, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_Color.g
+      value: 0.44
+      objectReference: {fileID: 0}
+    - target: {fileID: 1367237067995118661, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_Color.r
+      value: 0.58
+      objectReference: {fileID: 0}
+    - target: {fileID: 1541710508472291651, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.85
+      objectReference: {fileID: 0}
+    - target: {fileID: 1541710508472291651, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.85
+      objectReference: {fileID: 0}
+    - target: {fileID: 1541710508472291651, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.85
+      objectReference: {fileID: 0}
+    - target: {fileID: 1541710508472291651, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.727
+      objectReference: {fileID: 0}
+    - target: {fileID: 1541710508472291651, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.85
+      objectReference: {fileID: 0}
+    - target: {fileID: 1541710508472291651, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 31.294
+      objectReference: {fileID: 0}
+    - target: {fileID: 1541710508472291651, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1541710508472291651, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1541710508472291651, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1541710508472291651, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1541710508472291651, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1541710508472291651, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1541710508472291651, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2432623753669464847, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_text
+      value: "Sol duvardaki zikzak kanalda bulunan \xE7ubu\u011Fu tutup sonuna kadar
+        s\xFCr\xFCkleyerek tavandan \u015Fekil bloklar\u0131n\u0131 d\xFC\u015F\xFCr.\n\nD\xFC\u015Fen
+        bloklar\u0131 sa\u011F duvardaki e\u015Fle\u015Fen yuvalara yerle\u015Ftirerek
+        \xE7\u0131k\u0131\u015F kap\u0131s\u0131n\u0131 a\xE7."
+      objectReference: {fileID: 0}
+    - target: {fileID: 6679035746910413175, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_Color.b
+      value: 0.53900003
+      objectReference: {fileID: 0}
+    - target: {fileID: 6679035746910413175, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_Color.g
+      value: 0.242
+      objectReference: {fileID: 0}
+    - target: {fileID: 6679035746910413175, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_Color.r
+      value: 0.319
+      objectReference: {fileID: 0}
+    - target: {fileID: 7410754405365472118, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_Name
+      value: InfoBoard_RoomFive
+      objectReference: {fileID: 0}
+    - target: {fileID: 7816781388325468748, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98
+      objectReference: {fileID: 0}
+    - target: {fileID: 7816781388325468748, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_Color.g
+      value: 0.44
+      objectReference: {fileID: 0}
+    - target: {fileID: 7816781388325468748, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+      propertyPath: m_Color.r
+      value: 0.58
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+--- !u!4 &1739573239 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1541710508472291651, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
+  m_PrefabInstance: {fileID: 1739573238}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1861800370 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1000002, guid: ae48b556b26708f458e476d2ddcedce2, type: 3}
@@ -4975,7 +5145,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 346620925849534834, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
       propertyPath: m_text
-      value: ODA 03
+      value: ODA 04
       objectReference: {fileID: 0}
     - target: {fileID: 346620925849534834, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -4983,11 +5153,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 723597267376955768, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
       propertyPath: badgeEn
-      value: CHAMBER 03
+      value: CHAMBER 04
       objectReference: {fileID: 0}
     - target: {fileID: 723597267376955768, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
       propertyPath: badgeTr
-      value: ODA 03
+      value: ODA 04
       objectReference: {fileID: 0}
     - target: {fileID: 723597267376955768, guid: fc3c2f42063d0ff48bfdee982e58b036, type: 3}
       propertyPath: titleEn
