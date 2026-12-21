@@ -68,6 +68,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HoopTrigger
   basketballTag: Basketball
   requireDownwardMotion: 1
+  singleScoreMode: 1
   winScreenUI: {fileID: 0}
   confettiEffect: {fileID: 4960763584503130300}
   netAnimation: {fileID: 174594869836661892}
@@ -75,6 +76,9 @@ MonoBehaviour:
   celebrationClip: {fileID: 8300000, guid: 8431774dffb795c428462c5780e2b979, type: 3}
   celebrationDelay: 0.15
   audioSource: {fileID: 0}
+  onAnyBasket:
+    m_PersistentCalls:
+      m_Calls: []
   onScore:
     m_PersistentCalls:
       m_Calls: []
@@ -5071,10 +5075,10 @@ PrefabInstance:
       addedObject: {fileID: 5951007792531172066}
     - targetCorrespondingSourceObject: {fileID: -5568371526223589888, guid: 32c1e60d7f6b13d4ea2d2b4023fa8b7d, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8142776734626353004}
+      addedObject: {fileID: 174594869836661892}
     - targetCorrespondingSourceObject: {fileID: -5568371526223589888, guid: 32c1e60d7f6b13d4ea2d2b4023fa8b7d, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 174594869836661892}
+      addedObject: {fileID: 9065776327964891358}
   m_SourcePrefab: {fileID: 100100000, guid: 32c1e60d7f6b13d4ea2d2b4023fa8b7d, type: 3}
 --- !u!1 &1624464933265460184 stripped
 GameObject:
@@ -5139,8 +5143,24 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: -5568371526223589888, guid: 32c1e60d7f6b13d4ea2d2b4023fa8b7d, type: 3}
   m_PrefabInstance: {fileID: 6779186557560460552}
   m_PrefabAsset: {fileID: 0}
---- !u!137 &8142776734626353004
-SkinnedMeshRenderer:
+--- !u!114 &174594869836661892
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7831102075859999496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc6ba1496dd719a4695235f2ee496123, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NetSwishAnimation
+  duration: 0.55
+  stretchAmount: 0.14
+  wobbleAngle: 7
+  frequency: 24
+--- !u!23 &9065776327964891358
+MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -5154,7 +5174,7 @@ SkinnedMeshRenderer:
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 3
+  m_RayTracingMode: 2
   m_RayTraceProcedural: 0
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
@@ -5187,31 +5207,4 @@ SkinnedMeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  serializedVersion: 2
-  m_Quality: 0
-  m_UpdateWhenOffscreen: 0
-  m_SkinnedMotionVectors: 1
-  m_Mesh: {fileID: 2534964839176971238, guid: 32c1e60d7f6b13d4ea2d2b4023fa8b7d, type: 3}
-  m_Bones: []
-  m_BlendShapeWeights: []
-  m_RootBone: {fileID: 0}
-  m_AABB:
-    m_Center: {x: -0.00006504357, y: 0.43108773, z: -0.027556635}
-    m_Extent: {x: 0.24316378, y: 0.24221867, z: 0.26749572}
-  m_DirtyAABB: 0
---- !u!114 &174594869836661892
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7831102075859999496}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bc6ba1496dd719a4695235f2ee496123, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NetSwishAnimation
-  duration: 0.55
-  stretchAmount: 0.14
-  wobbleAngle: 7
-  frequency: 24
+  m_AdditionalVertexStreams: {fileID: 0}
