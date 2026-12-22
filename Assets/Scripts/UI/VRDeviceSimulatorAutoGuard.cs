@@ -2,23 +2,36 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.XR;
 using UnityEngine.SceneManagement;
 using UnityEngine.XR;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation;
 
 /// <summary>
-/// Gerçek bir VR gözlüğü (örn. HTC VIVE Focus Vision / OpenXR) bağlıyken
-/// sahnelerdeki XR Device Simulator objesini otomatik olarak kapatır.
-/// PC'de gözlüksüz test ederken simülatöre hiç dokunmaz.
+/// Gerçek bir VR gözlüğü (Meta Quest 2 / HTC VIVE / OpenXR) bağlıyken
+/// XR Device Simulator'ın gerçek XRHMD cihazını InputSystem'den silmesini engeller
+/// ve simülatörü kapalı tutar. PC'de gözlüksüz test edilirken ise pasif bırakılmış
+/// XR Device Simulator objesini otomatik olarak açar.
 /// </summary>
 public class VRDeviceSimulatorAutoGuard : MonoBehaviour
 {
     private static VRDeviceSimulatorAutoGuard s_Instance;
     private static readonly List<XRDisplaySubsystem> s_DisplaySubsystems = new List<XRDisplaySubsystem>();
+    private static readonly List<UnityEngine.InputSystem.InputDevice> s_RemovedRealHmds = new List<UnityEngine.InputSystem.InputDevice>();
+    private static bool s_HookedDeviceEvents;
 
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-    private static void Initialize()
+    private Coroutine _recheckCoroutine;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void InitializeBeforeSceneLoad()
     {
+        if (!s_HookedDeviceEvents)
+        {
+            InputSystem.onDeviceChange += OnInputDeviceChanged;
+            s_HookedDeviceEvents = true;
+        }
+
         if (s_Instance != null)
             return;
 
@@ -27,11 +40,21 @@ public class VRDeviceSimulatorAutoGuard : MonoBehaviour
         s_Instance = go.AddComponent<VRDeviceSimulatorAutoGuard>();
     }
 
+    private static void OnInputDeviceChanged(UnityEngine.InputSystem.InputDevice device, InputDeviceChange change)
+    {
+        if (change != InputDeviceChange.Removed || device == null)
+            return;
+
+        if (device is XRHMD && !(device is XRSimulatedHMD))
+        {
+            if (!s_RemovedRealHmds.Contains(device))
+                s_RemovedRealHmds.Add(device);
+        }
+    }
+
     private void OnEnable()
     {
         SceneManager.sceneLoaded += HandleSceneLoaded;
-        EvaluateSimulatorState();
-        StartCoroutine(DelayedRecheck());
     }
 
     private void OnDisable()
@@ -41,58 +64,117 @@ public class VRDeviceSimulatorAutoGuard : MonoBehaviour
 
     private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        EvaluateSimulatorState();
-        StartCoroutine(DelayedRecheck());
+        EvaluateSimulatorState(allowEnableForPc: false);
+
+        if (_recheckCoroutine != null)
+            StopCoroutine(_recheckCoroutine);
+        _recheckCoroutine = StartCoroutine(DelayedEvaluate());
     }
 
-    private IEnumerator DelayedRecheck()
+    private IEnumerator DelayedEvaluate()
     {
-        // OpenXR alt sistemi sahne açılışından hemen sonra başlarsa ikinci kontrolle yakala.
-        yield return new WaitForSecondsRealtime(0.25f);
-        EvaluateSimulatorState();
+        // OpenXR alt sisteminin açılışını bekle; gerçek başlık yoksa PC simülatörünü etkinleştir.
+        yield return new WaitForSecondsRealtime(0.20f);
+        EvaluateSimulatorState(allowEnableForPc: true);
+
+        yield return new WaitForSecondsRealtime(0.40f);
+        EvaluateSimulatorState(allowEnableForPc: false);
     }
 
-    private static void EvaluateSimulatorState()
+    private static void EvaluateSimulatorState(bool allowEnableForPc)
     {
 #if UNITY_ANDROID && !UNITY_EDITOR
-        bool forceDisable = true;
+        bool isRealVr = true;
 #else
-        bool forceDisable = false;
+        bool isRealVr = IsRealVRHeadsetActive();
 #endif
-        if (!forceDisable && !IsRealVRHeadsetActive())
-            return;
 
         XRDeviceSimulator[] sims = FindObjectsByType<XRDeviceSimulator>(
-            FindObjectsInactive.Exclude,
+            FindObjectsInactive.Include,
             FindObjectsSortMode.None);
 
+        if (isRealVr)
+        {
+            for (int i = 0; i < sims.Length; i++)
+            {
+                if (sims[i] != null && sims[i].gameObject.activeSelf)
+                {
+                    sims[i].gameObject.SetActive(false);
+                    Debug.Log($"[VRDeviceSimulatorAutoGuard] Gerçek VR başlığı algılandı ({XRSettings.loadedDeviceName}); XR Device Simulator kapatıldı.");
+                }
+            }
+
+            RestoreRemovedRealHmds();
+            return;
+        }
+
+        if (!allowEnableForPc)
+            return;
+
+        // Gerçek VR başlığı bağlı değil -> PC klavye/fare testi için pasif simülatörü otomatik aç.
         for (int i = 0; i < sims.Length; i++)
         {
-            if (sims[i] != null && sims[i].gameObject.activeSelf)
+            if (sims[i] != null && !sims[i].gameObject.activeSelf)
             {
-                sims[i].gameObject.SetActive(false);
-                Debug.Log(forceDisable
-                    ? "[VRDeviceSimulatorAutoGuard] Standalone Android VR build algılandı; XR Device Simulator otomatik kapatıldı."
-                    : $"[VRDeviceSimulatorAutoGuard] Gerçek VR başlığı algılandı ({XRSettings.loadedDeviceName}); XR Device Simulator otomatik kapatıldı.");
+                sims[i].gameObject.SetActive(true);
+                Debug.Log("[VRDeviceSimulatorAutoGuard] Gerçek VR başlığı algılanmadı; PC testi için XR Device Simulator etkinleştirildi.");
+            }
+        }
+    }
+
+    private static void RestoreRemovedRealHmds()
+    {
+        for (int i = s_RemovedRealHmds.Count - 1; i >= 0; i--)
+        {
+            UnityEngine.InputSystem.InputDevice dev = s_RemovedRealHmds[i];
+            if (dev == null)
+            {
+                s_RemovedRealHmds.RemoveAt(i);
+                continue;
+            }
+
+            if (!dev.added)
+            {
+                InputSystem.AddDevice(dev);
+                Debug.Log($"[VRDeviceSimulatorAutoGuard] Silinen gerçek XRHMD cihazı geri yüklendi: {dev.displayName}");
+            }
+
+            s_RemovedRealHmds.RemoveAt(i);
+        }
+
+        // Ayrıca disconnectedDevices listesinde kalmış gerçek bir XRHMD varsa geri ekle.
+        foreach (UnityEngine.InputSystem.InputDevice dev in InputSystem.disconnectedDevices)
+        {
+            if (dev is XRHMD && !(dev is XRSimulatedHMD) && !dev.added)
+            {
+                InputSystem.AddDevice(dev);
+                Debug.Log($"[VRDeviceSimulatorAutoGuard] Bağlantısı kesilmiş gerçek XRHMD cihazı geri yüklendi: {dev.displayName}");
             }
         }
     }
 
     private static bool IsRealVRHeadsetActive()
     {
-        if (!XRSettings.isDeviceActive)
-            return false;
-
-        string deviceName = XRSettings.loadedDeviceName;
-        if (string.IsNullOrEmpty(deviceName) ||
-            deviceName.IndexOf("Mock", StringComparison.OrdinalIgnoreCase) >= 0)
-            return false;
-
-        s_DisplaySubsystems.Clear();
-        SubsystemManager.GetSubsystems(s_DisplaySubsystems);
-        for (int i = 0; i < s_DisplaySubsystems.Count; i++)
+        if (XRSettings.isDeviceActive)
         {
-            if (s_DisplaySubsystems[i] != null && s_DisplaySubsystems[i].running)
+            string deviceName = XRSettings.loadedDeviceName;
+            if (!string.IsNullOrEmpty(deviceName) &&
+                deviceName.IndexOf("Mock", StringComparison.OrdinalIgnoreCase) < 0)
+            {
+                s_DisplaySubsystems.Clear();
+                SubsystemManager.GetSubsystems(s_DisplaySubsystems);
+                for (int i = 0; i < s_DisplaySubsystems.Count; i++)
+                {
+                    if (s_DisplaySubsystems[i] != null && s_DisplaySubsystems[i].running)
+                        return true;
+                }
+            }
+        }
+
+        // OpenXR input cihazı zaten kayıtlıysa bunu da gerçek başlık olarak kabul et.
+        foreach (UnityEngine.InputSystem.InputDevice dev in InputSystem.devices)
+        {
+            if (dev is XRHMD && !(dev is XRSimulatedHMD))
                 return true;
         }
 
